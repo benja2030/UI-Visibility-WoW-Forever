@@ -1,7 +1,7 @@
 -- UI Visibility: hover groups module
 -- Elements from different modules that show together on hover. Each group
--- holds any elements of the Action bars, Class bars, Unit frames, Interface
--- and Minimap modules. Hovering any element of a group shows every element
+-- holds any elements of the Action bars, Unit frames, Interface and Minimap
+-- modules, and the Personal Resource Display. Hovering any element of a group shows every element
 -- of that group that has "Mouse over it" ticked in Show when.
 --
 -- Other elements can be part of a group too: hovering them shows the rest
@@ -15,7 +15,7 @@
 local ADDON_NAME, ns = ...
 local L = ns.Lproxy
 
-local NUM_GROUPS = 4
+local NUM_GROUPS = 8
 
 ns.AddLocale("en", {
     tab_groups = "Hover groups",
@@ -28,7 +28,6 @@ ns.AddLocale("en", {
     hg_clear = "Clear",
     hg_clearAsk = "Remove every element from %s?",
     hg_secElements = "Elements in the group",
-    hg_group1 = "Group 1", hg_group2 = "Group 2", hg_group3 = "Group 3", hg_group4 = "Group 4",
     hg_statusGroup = "Group %d: %s",
     hg_statusNone = "no groups with two or more elements.",
 })
@@ -43,7 +42,6 @@ ns.AddLocale("es", {
     hg_clear = "Vaciar",
     hg_clearAsk = "¿Quitar todos los elementos del %s?",
     hg_secElements = "Elementos del grupo",
-    hg_group1 = "Grupo 1", hg_group2 = "Grupo 2", hg_group3 = "Grupo 3", hg_group4 = "Grupo 4",
     hg_statusGroup = "Grupo %d: %s",
     hg_statusNone = "no hay grupos con dos o más elementos.",
 })
@@ -51,6 +49,8 @@ ns.AddLocale("es", {
 local GROUP_KEYS = {}
 local defaultGroups = {}
 for i = 1, NUM_GROUPS do
+    ns.AddLocale("en", { ["hg_group" .. i] = "Group " .. i })
+    ns.AddLocale("es", { ["hg_group" .. i] = "Grupo " .. i })
     GROUP_KEYS[i] = "hg_group" .. i
     defaultGroups[i] = { members = {} } -- members["module.element"] = true
 end
@@ -144,7 +144,24 @@ local function MigrateLinkHover()
     end
 end
 
+-- The class bars moved from their own module ("bars") to Action bars, so
+-- their ids changed: "bars.pet" is now "actionbars.pet".
+local function MigrateClassBarIds()
+    for _, group in ipairs(mod.db.groups) do
+        local moved = {}
+        for id in pairs(group.members) do
+            local key = id:match("^bars%.(.+)$")
+            if key then moved[id] = "actionbars." .. key end
+        end
+        for old, new in pairs(moved) do
+            group.members[old] = nil
+            group.members[new] = true
+        end
+    end
+end
+
 function mod.OnLogin()
+    MigrateClassBarIds()
     MigrateLinkHover()
     Rebuild()
 end
@@ -246,7 +263,12 @@ function mod.BuildOptions(parent, y)
     for _, m in ipairs(ns.elementModules) do
         ns.CreateHeader(parent, L[m.titleKey], y)
         y = y - 22
-        for i, element in ipairs(m.elements) do
+        -- Parts this game version doesn't have are left out.
+        local shown = {}
+        for _, element in ipairs(m.elements) do
+            if not m.ElementAvailable or m.ElementAvailable(element) then shown[#shown + 1] = element end
+        end
+        for i, element in ipairs(shown) do
             local col = (i - 1) % 2
             local id = element.id
             add(ns.CreateCheck(parent, L[element.label], y,
@@ -257,7 +279,7 @@ function mod.BuildOptions(parent, y)
                     refreshAll()
                 end,
                 { x = col == 0 and COL1 or COL2, width = WIDTH, enabledIf = isOn, grid = true }))
-            if col == 1 or i == #m.elements then y = y - 26 end
+            if col == 1 or i == #shown then y = y - 26 end
         end
         y = y - 10
     end

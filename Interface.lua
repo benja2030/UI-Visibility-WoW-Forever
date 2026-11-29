@@ -1,6 +1,11 @@
 -- UI Visibility: interface module
--- Chat, social button, quest tracker, Questie tracker, buffs, debuffs, bags
--- and micro menu, using the element engine.
+-- Chat, social button, quest tracker, Questie tracker, buffs, debuffs, bags,
+-- micro menu, queue status, reputation bar, durability figure, zone
+-- announcements and error messages, using the element engine. Parts some
+-- game versions don't have are left out of the options.
+--
+-- Zone announcements and error messages show and fade by themselves; the
+-- addon only sets how visible they can be (Hidden to never see them).
 --
 -- The chat counts as one element made of several frames: every chat window
 -- and its tab, the tab dock and the chat buttons. Hovering any of them shows
@@ -14,6 +19,8 @@ ns.AddLocale("en", {
     if_chat = "Chat", if_social = "Social button", if_quests = "Quest tracker",
     if_questie = "Questie tracker",
     if_buffs = "Buffs", if_debuffs = "Debuffs", if_bags = "Bags", if_micro = "Main menu",
+    if_queue = "Queue status", if_rep = "Reputation bar", if_durability = "Durability figure",
+    if_zonetext = "Zone announcements", if_errors = "Error messages",
     if_note = "The chat always shows while you type.",
 })
 ns.AddLocale("es", {
@@ -22,6 +29,8 @@ ns.AddLocale("es", {
     if_chat = "Chat", if_social = "Botón social", if_quests = "Misiones",
     if_questie = "Rastreador de Questie",
     if_buffs = "Beneficios", if_debuffs = "Perjuicios", if_bags = "Bolsas", if_micro = "Menú principal",
+    if_queue = "Estado de cola", if_rep = "Barra de reputación", if_durability = "Figura de durabilidad",
+    if_zonetext = "Anuncios de zona", if_errors = "Mensajes de error",
     if_note = "El chat siempre se muestra mientras escribes.",
 })
 
@@ -71,12 +80,18 @@ ns.NewElementsModule({
         { key = "debuffs", label = "if_debuffs", frame = "DebuffFrame" },
         { key = "bags",    label = "if_bags",    frame = "BagsBar" },
         { key = "micro",   label = "if_micro",   frame = "MicroMenuContainer" },
+        { key = "queue",   label = "if_queue",   frames = { "QueueStatusButton", "MiniMapLFGFrame" }, optional = true },
+        { key = "rep",     label = "if_rep",     frames = { "SecondaryStatusTrackingBarContainer", "ReputationWatchBar" }, optional = true },
+        { key = "durability", label = "if_durability", frame = "DurabilityFrame", optional = true },
+        { key = "zonetext", label = "if_zonetext", frames = { "ZoneTextFrame", "SubZoneTextFrame" }, optional = true, multi = true },
+        { key = "errors",  label = "if_errors",  frame = "UIErrorsFrame", optional = true },
     },
     defaults = {
         enabled = true,
         modes = {
             chat = "shown", social = "shown", quests = "shown", questie = "shown", buffs = "shown",
             debuffs = "shown", bags = "shown", micro = "shown",
+            queue = "shown", rep = "shown", durability = "shown", zonetext = "shown", errors = "shown",
         },
     },
 })

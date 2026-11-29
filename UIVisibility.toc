@@ -11,7 +11,6 @@ Elements.lua
 Regen.lua
 PRD.lua
 XPBar.lua
-ClassBars.lua
 ActionBars.lua
 UnitFrames.lua
 Interface.lua

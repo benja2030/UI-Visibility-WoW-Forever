@@ -47,16 +47,15 @@ ns.AddLocale("en", {
     help = "Help",
     tab_general = "General",
     generalTitle = "General options",
-    nav_bars = "Bars", nav_frames = "Frames", nav_screen = "Screen", nav_more = "More",
+    nav_parts = "Interface parts", nav_more = "More",
     moduleToggle_tip = "Turns this module on or off. While it's off, the addon leaves this part of the interface as the game shows it.",
     sec_combat = "Combat",
-    desc_actionbars = "Hide your action bars, or choose when they show.",
-    desc_bars = "Stance, pet, possess and totem bars.",
+    desc_actionbars = "Action bars 1 to 8, and the stance, pet, possess and totem bars.",
     desc_xp = "Shows the XP bar on hover and after gaining XP.",
-    desc_unitframes = "Player, target, party and other unit frames.",
+    desc_unitframes = "Player, target, party, raid, boss and other unit frames, and the Personal Resource Display.",
     desc_prd = "The health and resource bars under your character.",
-    desc_interface = "Chat, quest trackers, buffs, bags and menu.",
-    desc_minimap = "Texts and buttons around the minimap.",
+    desc_interface = "Chat, quest trackers, buffs, bags, menu, messages, the experience bar and more.",
+    desc_minimap = "The minimap itself, its border, and the texts and buttons around it.",
     desc_names = "Name under the cursor, and names above heads.",
     sec_appearance = "Appearance",
     sec_language = "Language and help",
@@ -110,16 +109,15 @@ ns.AddLocale("es", {
     help = "Ayuda",
     tab_general = "General",
     generalTitle = "Opciones generales",
-    nav_bars = "Barras", nav_frames = "Marcos", nav_screen = "Pantalla", nav_more = "Más",
+    nav_parts = "Partes de la interfaz", nav_more = "Más",
     moduleToggle_tip = "Activa o desactiva este módulo. Mientras está desactivado, el addon deja esta parte de la interfaz como la muestra el juego.",
     sec_combat = "Combate",
-    desc_actionbars = "Oculta tus barras de acción, o elige cuándo se ven.",
-    desc_bars = "Barras de posturas, mascota, posesión y tótems.",
+    desc_actionbars = "Barras de acción 1 a 8, y las barras de posturas, mascota, posesión y tótems.",
     desc_xp = "Muestra la barra de XP con el mouse y al ganar XP.",
-    desc_unitframes = "Marcos del jugador, objetivo, grupo y otros.",
+    desc_unitframes = "Marcos del jugador, objetivo, grupo, banda, jefes y otros, y el Personal Resource Display.",
     desc_prd = "Las barras de vida y recurso bajo tu personaje.",
-    desc_interface = "Chat, misiones, beneficios, bolsas y menú.",
-    desc_minimap = "Textos y botones alrededor del minimapa.",
+    desc_interface = "Chat, misiones, beneficios, bolsas, menú, mensajes, la barra de experiencia y más.",
+    desc_minimap = "El minimapa, su borde, y los textos y botones a su alrededor.",
     desc_names = "Nombre bajo el cursor y nombres sobre la cabeza.",
     sec_appearance = "Apariencia",
     sec_language = "Idioma y ayuda",
@@ -514,7 +512,6 @@ end
 -- Icon of each module, shown in the page list and the page headers.
 local MODULE_ICONS = {
     actionbars = "Interface\\Icons\\Ability_DualWield",
-    bars       = "Interface\\Icons\\Ability_Warrior_DefensiveStance",
     xp         = "Interface\\Icons\\INV_Scroll_03",
     unitframes = "Interface\\Icons\\INV_Misc_GroupNeedMore",
     prd        = "Interface\\Icons\\Spell_Holy_Renew",
@@ -1209,31 +1206,36 @@ end
 ---------------------------------------------------------------------------
 -- Pages
 ---------------------------------------------------------------------------
--- One page per module, listed on the left of the window under a few
--- headings, by where each part is on screen. A module not listed here goes
--- under the last heading; a module with noPage (Regeneration) has its
--- settings in the General page.
+-- Pages are listed on the left of the window under a few headings. Each
+-- page is a module; some also hold other modules below their own options
+-- ("also"), each with its own header and switch, laid out as on a page of
+-- its own. A module not listed here gets a page under the last heading; a
+-- module with noPage (Regeneration) has its settings in the General page.
 local NAV_LAYOUT = {
     { entries = { "general" } },
-    { heading = "nav_bars",   entries = { "actionbars", "bars", "xp" } },
-    { heading = "nav_frames", entries = { "unitframes", "prd" } },
-    { heading = "nav_screen", entries = { "interface", "minimap", "names" } },
-    { heading = "nav_more",   entries = { "groups" } },
+    { heading = "nav_parts", entries = {
+        "actionbars",
+        { key = "unitframes", also = { "prd" } },
+        { key = "interface", also = { "xp" } },
+        "minimap",
+    } },
+    { heading = "nav_more", entries = { "names", "groups" } },
 }
 
--- Pages of older versions, which grouped several modules: opens the first.
+-- Pages of older versions: opens the page that has that module now.
 local OLD_PAGES = {
-    pg_bars = "actionbars", pg_frames = "unitframes", pg_interface = "interface",
-    pg_minimap = "minimap", pg_names = "names", pg_groups = "groups", pg_prd = "prd",
+    pg_bars = "actionbars", bars = "actionbars", pg_frames = "unitframes", pg_interface = "interface",
+    pg_minimap = "minimap", pg_names = "names", pg_groups = "groups", pg_prd = "unitframes",
 }
 
-local navSections, pageKeys
+local navSections, pageKeys, alsoOf, hostOf
 
 local function GetNav()
     if navSections then return navSections end
-    navSections, pageKeys = {}, {}
+    navSections, pageKeys, alsoOf, hostOf = {}, {}, {}, {}
     local used = {}
-    local function entry(key)
+    local function entry(item)
+        local key = type(item) == "table" and item.key or item
         used[key] = true
         if key == "general" then
             pageKeys.general = true
@@ -1242,13 +1244,22 @@ local function GetNav()
         local mod = ns.moduleByKey[key]
         if not mod or mod.noPage then return nil end
         pageKeys[key] = true
+        alsoOf[key] = {}
+        for _, otherKey in ipairs(type(item) == "table" and item.also or {}) do
+            local other = ns.moduleByKey[otherKey]
+            if other then
+                used[otherKey] = true
+                hostOf[otherKey] = key
+                table.insert(alsoOf[key], other)
+            end
+        end
         return { key = key, label = L[mod.tabKey or mod.titleKey], title = L[mod.titleKey],
             icon = MODULE_ICONS[key], mod = mod }
     end
     for _, section in ipairs(NAV_LAYOUT) do
         local entries = {}
-        for _, key in ipairs(section.entries) do
-            local e = entry(key)
+        for _, item in ipairs(section.entries) do
+            local e = entry(item)
             if e then entries[#entries + 1] = e end
         end
         if #entries > 0 then navSections[#navSections + 1] = { heading = section.heading, entries = entries } end
@@ -1266,38 +1277,63 @@ end
 local function PageKeyFor(key)
     GetNav()
     key = OLD_PAGES[key] or key
+    if key and hostOf[key] then key = hostOf[key] end
     if key and pageKeys[key] then return key end
     return "general"
 end
 
--- Builds a page into "frame": header, then its options in a scrolling area.
--- "afterToggle" runs after the module's switch is clicked. Returns a
--- refresh function.
+-- One module's header and options. "parent" holds them from "y"; the
+-- header's switch calls onToggle. Returns a refresh function.
+local function BuildModuleBlock(mod, parent, y, onToggle)
+    local block = CreateFrame("Frame", nil, parent)
+    block:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, y)
+    block:SetPoint("RIGHT", parent, "RIGHT", 0, 0)
+    block:SetHeight(1)
+    local headerRefresh = ns.CreatePageHeader(block, L[mod.titleKey], {
+        icon = MODULE_ICONS[mod.key], desc = ns.ModuleDescription(mod), mod = mod, onToggle = onToggle,
+    })
+    ns.buildingModule = mod
+    local refresh = mod.BuildOptions(block, -66)
+    ns.buildingModule = nil
+    FitContent(block)
+    return function()
+        headerRefresh()
+        refresh()
+    end
+end
+
+-- Builds a page into "frame": header, then its options in a scrolling area,
+-- then the other modules it holds. "afterToggle" runs after a module's
+-- switch is clicked. Returns a refresh function.
 local function BuildPane(key, frame, afterToggle)
+    GetNav()
     local mod = ns.moduleByKey[key]
-    local content, refresh, full
-    local headerRefresh
+    local content, full
+    local refreshers = {}
+    local function toggled()
+        full()
+        if afterToggle then afterToggle() end
+    end
     if key == "general" or not mod then
-        headerRefresh = ns.CreatePageHeader(frame, L.generalTitle, { desc = L.subtitle })
+        refreshers[1] = ns.CreatePageHeader(frame, L.generalTitle, { desc = L.subtitle })
         content = CreateScrollArea(frame, -62)
-        refresh = BuildGeneral(content, -6)
+        refreshers[2] = BuildGeneral(content, -6)
     else
-        headerRefresh = ns.CreatePageHeader(frame, L[mod.titleKey], {
-            icon = MODULE_ICONS[key], desc = ns.ModuleDescription(mod), mod = mod,
-            onToggle = function()
-                full()
-                if afterToggle then afterToggle() end
-            end,
+        refreshers[1] = ns.CreatePageHeader(frame, L[mod.titleKey], {
+            icon = MODULE_ICONS[key], desc = ns.ModuleDescription(mod), mod = mod, onToggle = toggled,
         })
         content = CreateScrollArea(frame, -62)
         ns.buildingModule = mod
-        refresh = mod.BuildOptions(content, -6)
+        refreshers[2] = mod.BuildOptions(content, -6)
         ns.buildingModule = nil
+        for _, other in ipairs(alsoOf[key] or {}) do
+            FitContent(content)
+            refreshers[#refreshers + 1] = BuildModuleBlock(other, content, -content:GetHeight() - 8, toggled)
+        end
     end
     FitContent(content)
     full = function()
-        headerRefresh()
-        refresh()
+        for _, r in ipairs(refreshers) do r() end
         FitContent(content)
     end
     return full
@@ -1625,7 +1661,7 @@ end)
 local TAB_ALIASES = {
     prd = "prd", resource = "prd", recursos = "prd",
     xp = "xp", exp = "xp",
-    bars = "bars", barras = "bars",
+    bars = "actionbars", barras = "actionbars", -- the class bars are in Action bars now
     minimap = "minimap", minimapa = "minimap",
     actionbars = "actionbars", ab = "actionbars",
     unitframes = "unitframes", frames = "unitframes", uf = "unitframes",
@@ -1704,5 +1740,5 @@ local function Alias(slashName, command, moduleKey)
 end
 Alias("UIVISIBILITY_PRD", "/prdv", "prd")
 Alias("UIVISIBILITY_XP", "/xpbv", "xp")
-Alias("UIVISIBILITY_BARS", "/cbv", "bars")
+Alias("UIVISIBILITY_BARS", "/cbv", "actionbars")
 Alias("UIVISIBILITY_MINIMAP", "/mev", "minimap")

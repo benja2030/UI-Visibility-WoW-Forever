@@ -1,6 +1,8 @@
 -- UI Visibility: unit frames module
--- Player, pet, target, target of target, focus, party, raid manager and
--- cast bar, using the element engine.
+-- Player, pet, target, target of target, focus, party (both styles), raid
+-- frames, raid manager, boss frames, totem timers and cast bar, using the
+-- element engine. Parts some game versions don't have are left out of the
+-- options.
 --
 -- Unit frames are protected: their mouse can't change in combat, so a change
 -- made in combat is applied when combat ends. Opacity changes at any time.
@@ -19,6 +21,7 @@ ns.AddLocale("en", {
     uf_player = "Player", uf_pet = "Pet", uf_target = "Target",
     uf_tot = "Target of target", uf_focus = "Focus", uf_party = "Party",
     uf_raid = "Raid manager", uf_castbar = "Cast bar",
+    uf_raidframes = "Raid frames", uf_boss = "Boss frames", uf_totems = "Totem timers",
     uf_note = "Changes made in combat apply when it ends.",
 })
 ns.AddLocale("es", {
@@ -27,6 +30,7 @@ ns.AddLocale("es", {
     uf_player = "Jugador", uf_pet = "Mascota", uf_target = "Objetivo",
     uf_tot = "Objetivo del objetivo", uf_focus = "Foco", uf_party = "Grupo",
     uf_raid = "Administrador de banda", uf_castbar = "Barra de lanzamiento",
+    uf_raidframes = "Marcos de banda", uf_boss = "Marcos de jefes", uf_totems = "Tiempos de tótems",
     uf_note = "Los cambios en combate se aplican al terminar.",
 })
 
@@ -39,8 +43,12 @@ local mod = ns.NewElementsModule({
         { key = "target",  label = "uf_target",  frame = "TargetFrame" },
         { key = "tot",     label = "uf_tot",     frame = "TargetFrameToT" },
         { key = "focus",   label = "uf_focus",   frame = "FocusFrame" },
-        { key = "party",   label = "uf_party",   frame = "PartyFrame" },
+        -- The party in both styles: classic frames and raid-style frames.
+        { key = "party",   label = "uf_party",   frames = { "PartyFrame", "CompactPartyFrame" } },
+        { key = "raidframes", label = "uf_raidframes", frame = "CompactRaidFrameContainer", optional = true },
         { key = "raid",    label = "uf_raid",    frame = "CompactRaidFrameManager" },
+        { key = "boss",    label = "uf_boss",    frame = "BossTargetFrameContainer", optional = true },
+        { key = "totems",  label = "uf_totems",  frame = "TotemFrame", optional = true },
         { key = "castbar", label = "uf_castbar", frame = "PlayerCastingBarFrame" },
     },
     defaults = {
@@ -48,6 +56,7 @@ local mod = ns.NewElementsModule({
         modes = {
             player = "shown", pet = "shown", target = "shown", tot = "shown",
             focus = "shown", party = "shown", raid = "shown", castbar = "shown",
+            raidframes = "shown", boss = "shown", totems = "shown",
         },
     },
 })

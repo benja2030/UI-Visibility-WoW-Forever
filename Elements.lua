@@ -488,6 +488,27 @@ ns.elementModules = {}
 ns.elementHover = {}
 
 -- Helper for finders: adds a frame to a list if it can be used.
+-- Stand-ins for the mouse: an element with hideAtZero (the minimap) is
+-- really hidden at 0%, and a hidden frame can't be hovered. An empty frame
+-- at the same place, which never hides or takes clicks, answers instead.
+local standIns = {}
+
+local function StandIn(frame)
+    local s = standIns[frame]
+    if not s then
+        s = CreateFrame("Frame", nil, frame:GetParent() or UIParent)
+        s:SetAllPoints(frame)
+        s:EnableMouse(false)
+        standIns[frame] = s
+    end
+    return s
+end
+
+-- What to check the mouse against for a frame: its stand-in if it has one.
+function ns.HoverRegion(frame)
+    return standIns[frame] or frame
+end
+
 function ns.AddFrame(list, frame)
     if type(frame) ~= "table" or not frame.GetAlpha then return end
     if frame.IsForbidden and frame:IsForbidden() then return end
@@ -497,10 +518,16 @@ end
 -- cfg fields:
 --   key, titleKey, tabKey: module identity and labels.
 --   elements: list of
---     { key, label, frame = "path" }  or  { key, label, find = function(mod) }
+--     { key, label, frame = "path" }, { key, label, frames = { "path", ... } }
+--     (every one of those that exists) or { key, label, find = function(mod) }
 --     optional: multi = true (shown as a count in status),
 --               expensive = true (find only runs on full refreshes),
---               forceShow = function() returning true to show it anyway.
+--               forceShow = function() returning true to show it anyway,
+--               optional = true (a part that some game versions don't have:
+--               left out of the options while none of its frames exist),
+--               hideAtZero = true (really hidden at 0%, for frames whose
+--               contents ignore opacity, like the minimap's markers),
+--               header = text key (a small heading in the options before it).
 --   defaults: module settings (enabled, modes, ...).
 --   minimapHover, minimapHoverLabel: offer "show when hovering the minimap".
 --   noteKey: text shown under the mode buttons.
@@ -531,6 +558,7 @@ function ns.NewElementsModule(cfg)
     local released = {}     -- frame -> true when the game has it back
     local mouseState = {}   -- frame -> last mouse state applied
     local disabledParts = {}
+    local hiddenByUs = {}   -- frame -> true while hidden by hideAtZero
     local hooked = {}
     local dirty = true
     local applying = false
@@ -543,6 +571,12 @@ function ns.NewElementsModule(cfg)
 
     local function GetFrames(element) return frameLists[element.key] or EMPTY end
     mod.GetFrames = GetFrames
+
+    -- False for an optional element whose frames don't exist in this game
+    -- version, so the options leave it out.
+    function mod.ElementAvailable(element)
+        return not element.optional or #GetFrames(element) > 0
+    end
 
     -- Mouse: turns it off for every part of a frame that uses it, remembering
     -- which ones, so exactly those can be turned back on later.
@@ -580,6 +614,30 @@ function ns.NewElementsModule(cfg)
         pcall(hooksecurefunc, frame, "SetAlpha", function()
             if not applying and not released[frame] then dirty = true end
         end)
+    end
+
+    -- hideAtZero: hides the frame for real, or shows it again. Only frames
+    -- the game is showing are hidden, and only those are shown back.
+    -- Protected frames wait for combat to end.
+    local function SetHidden(frame, hide)
+        if IsLocked(frame) then return end
+        if hide then
+            local shown = frame:IsShown()
+            if not ns.IsSecret(shown) and shown then
+                StandIn(frame)
+                hiddenByUs[frame] = true
+                frame:Hide()
+            end
+        elseif hiddenByUs[frame] then
+            hiddenByUs[frame] = nil
+            frame:Show()
+        end
+    end
+
+    local function HidesAtZero(elementKey)
+        for _, element in ipairs(cfg.elements) do
+            if element.key == elementKey then return element.hideAtZero end
+        end
     end
 
     local function ElementReleased(elementKey)
@@ -653,7 +711,15 @@ function ns.NewElementsModule(cfg)
                 end
             else
                 local list = {}
-                ns.AddFrame(list, ns.Resolve(element.frame))
+                -- Some frames have two names (a global and a path): each counts once.
+                local seen = {}
+                for _, path in ipairs(element.frames or { element.frame }) do
+                    local frame = ns.Resolve(path)
+                    if frame and not seen[frame] then
+                        seen[frame] = true
+                        ns.AddFrame(list, frame)
+                    end
+                end
                 frameLists[element.key] = list
             end
         end
@@ -667,6 +733,7 @@ function ns.NewElementsModule(cfg)
         -- Frames that left every list get their normal look back.
         for frame in pairs(managed) do
             if not current[frame] and not IsLocked(frame) then
+                SetHidden(frame, false)
                 if not released[frame] then frame:SetAlpha(1) end
                 RestoreMouse(frame)
                 mouseState[frame] = nil
@@ -679,6 +746,10 @@ function ns.NewElementsModule(cfg)
             if not managed[frame] then
                 managed[frame] = elementKey
                 Hook(frame)
+                -- If the game shows it again while it should be hidden.
+                if HidesAtZero(elementKey) then
+                    frame:HookScript("OnShow", function() dirty = true end)
+                end
                 if ElementReleased(elementKey) then released[frame] = true end
             end
         end
@@ -687,7 +758,7 @@ function ns.NewElementsModule(cfg)
 
     local function UpdateHover(now)
         local db = mod.db
-        if cfg.minimapHover and db.minimapHover and Minimap and ns.IsCursorOver(Minimap) then
+        if cfg.minimapHover and db.minimapHover and Minimap and ns.IsCursorOver(ns.HoverRegion(Minimap)) then
             minimapUntil = now + LINGER
         end
         for _, element in ipairs(cfg.elements) do
@@ -698,7 +769,7 @@ function ns.NewElementsModule(cfg)
             local isHover = UsesHover(element.key)
             if isHover or (mode ~= "hidden" and ns.IsGroupTrigger and ns.IsGroupTrigger(element.id)) then
                 for _, frame in ipairs(GetFrames(element)) do
-                    if ns.IsCursorOver(frame) then
+                    if ns.IsCursorOver(ns.HoverRegion(frame)) then
                         ns.elementHover[element.id] = now + LINGER
                         if isHover then hoverUntil[element.key] = now + LINGER end
                         break
@@ -804,15 +875,20 @@ function ns.NewElementsModule(cfg)
         dirty = true
     end
 
-    local function UpdateFrame(frame, alpha, mouse, release)
+    -- hideAtZero: shown before fading in, hidden once faded out, so what the
+    -- game draws inside it (and ignores opacity) goes with it.
+    local function UpdateFrame(frame, alpha, mouse, release, hideAtZero)
         if release and released[frame] then return false end
         if not release then released[frame] = nil end
+
+        if hideAtZero and (release or alpha > 0) then SetHidden(frame, false) end
 
         applying = true
         local busy = ns.Fade(frame, alpha)
         applying = false
 
         if not ApplyMouse(frame, mouse) then busy = true end
+        if hideAtZero and not release and alpha <= 0 and not busy then SetHidden(frame, true) end
 
         if release and not busy then released[frame] = true end
         return busy
@@ -841,7 +917,7 @@ function ns.NewElementsModule(cfg)
         for _, element in ipairs(cfg.elements) do
             local alpha, mouse, release = Targets(element, now)
             for _, frame in ipairs(GetFrames(element)) do
-                if UpdateFrame(frame, alpha, mouse, release) then busy = true end
+                if UpdateFrame(frame, alpha, mouse, release, element.hideAtZero) then busy = true end
             end
         end
         dirty = busy
@@ -871,43 +947,52 @@ function ns.NewElementsModule(cfg)
 
         ns.CreateSection(parent, L.sec_elements, y)
         y = y - 34
+        mod.RefreshLists(false)
         for _, element in ipairs(cfg.elements) do
-            -- An element of another addon (element.requires = its folder name) says so, and is greyed out without it.
-            local label = L[element.label]
-            if element.requires then label = string.format(L.needsAddon, label, element.requiresName or element.requires) end
-            -- What the modes do, plus the module's own note, in the tooltip instead of on the page.
-            local tip = L.modesNote
-            if cfg.noteKey and not cfg.showNote then tip = tip .. "\n\n" .. L[cfg.noteKey] end
-            if element.requires then
-                tip = string.format(L.getAddon, element.requiresName or element.requires) .. "\n\n" .. tip
+            if mod.ElementAvailable(element) then
+                -- A small heading before a set of elements (element.header).
+                if element.header then
+                    y = y - 4
+                    ns.CreateHeader(parent, L[element.header], y)
+                    y = y - 24
+                end
+                -- An element of another addon (element.requires = its folder name) says so, and is greyed out without it.
+                local label = L[element.label]
+                if element.requires then label = string.format(L.needsAddon, label, element.requiresName or element.requires) end
+                -- What the modes do, plus the module's own note, in the tooltip instead of on the page.
+                local tip = L.modesNote
+                if cfg.noteKey and not cfg.showNote then tip = tip .. "\n\n" .. L[cfg.noteKey] end
+                if element.requires then
+                    tip = string.format(L.getAddon, element.requiresName or element.requires) .. "\n\n" .. tip
+                end
+                add(ns.CreateVisibilityDropdown(parent, label, y, {
+                    enabled = function()
+                        return isOn() and (not element.requires or ns.IsAddOnLoaded(element.requires))
+                    end,
+                    tooltip = tip,
+                    summary = function() return Summary(element.key) end,
+                    mode = function() return mod.db.modes[element.key] end,
+                    setMode = function(v) mod.db.modes[element.key] = v; dirty = true end,
+                    hasCond = function(c) return mod.db.modes[element.key] == "custom" and Conds(element.key)[c] or false end,
+                    toggleCond = function(c)
+                        -- Ticking a condition from Shown or Hidden starts a new list.
+                        if mod.db.modes[element.key] ~= "custom" then
+                            wipe(Conds(element.key))
+                            mod.db.modes[element.key] = "custom"
+                        end
+                        local conds = Conds(element.key)
+                        conds[c] = not conds[c] or nil
+                        dirty = true
+                    end,
+                    alphaOn = function() return AlphaOn(element.key) end,
+                    alphaOff = function() return AlphaOff(element.key) end,
+                    alphaRegen = function() return AlphaRegen(element.key) end,
+                    setAlphaOn = function(v) mod.db.alphaOn[element.key] = v ~= 100 and v or nil; dirty = true end,
+                    setAlphaOff = function(v) mod.db.alphaOff[element.key] = v ~= 0 and v or nil; dirty = true end,
+                    setAlphaRegen = function(v) mod.db.alphaRegen[element.key] = v; dirty = true end,
+                }))
+                y = y - 30
             end
-            add(ns.CreateVisibilityDropdown(parent, label, y, {
-                enabled = function()
-                    return isOn() and (not element.requires or ns.IsAddOnLoaded(element.requires))
-                end,
-                tooltip = tip,
-                summary = function() return Summary(element.key) end,
-                mode = function() return mod.db.modes[element.key] end,
-                setMode = function(v) mod.db.modes[element.key] = v; dirty = true end,
-                hasCond = function(c) return mod.db.modes[element.key] == "custom" and Conds(element.key)[c] or false end,
-                toggleCond = function(c)
-                    -- Ticking a condition from Shown or Hidden starts a new list.
-                    if mod.db.modes[element.key] ~= "custom" then
-                        wipe(Conds(element.key))
-                        mod.db.modes[element.key] = "custom"
-                    end
-                    local conds = Conds(element.key)
-                    conds[c] = not conds[c] or nil
-                    dirty = true
-                end,
-                alphaOn = function() return AlphaOn(element.key) end,
-                alphaOff = function() return AlphaOff(element.key) end,
-                alphaRegen = function() return AlphaRegen(element.key) end,
-                setAlphaOn = function(v) mod.db.alphaOn[element.key] = v ~= 100 and v or nil; dirty = true end,
-                setAlphaOff = function(v) mod.db.alphaOff[element.key] = v ~= 0 and v or nil; dirty = true end,
-                setAlphaRegen = function(v) mod.db.alphaRegen[element.key] = v; dirty = true end,
-            }))
-            y = y - 30
         end
         -- A note stays on the page only where it's needed to use it (cfg.showNote).
         if cfg.noteKey and cfg.showNote then y = y - 4 - ns.CreateNote(parent, L[cfg.noteKey], y - 4) - 12 end
@@ -938,11 +1023,13 @@ function ns.NewElementsModule(cfg)
             local frame = frames[1]
             local mode = Summary(element.key)
             local detail
-            if not frame then
+            if not frame and element.optional then
+                detail = nil -- not part of this game version
+            elseif not frame then
                 detail = mode .. ", " .. L.notFound
             elseif element.multi then
                 detail = mode .. ", " .. string.format(L.st_found, #frames)
-            elseif not ns.IsSecret(frame:IsShown()) and not frame:IsShown() then
+            elseif not hiddenByUs[frame] and not ns.IsSecret(frame:IsShown()) and not frame:IsShown() then
                 detail = mode .. ", " .. L.st_notShown
             elseif ns.IsEditMode() then
                 detail = L.st_edit
@@ -956,7 +1043,7 @@ function ns.NewElementsModule(cfg)
                 if last == nil then last = true end
                 if mouse ~= last then detail = detail .. L.st_pending end
             end
-            ns.Print(L[element.label] .. ": " .. detail)
+            if detail then ns.Print(L[element.label] .. ": " .. detail) end
         end
     end
 

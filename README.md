@@ -6,26 +6,25 @@ Controls when parts of the interface are visible in **WoW: Forever**, and helps 
 
 ## What it does
 
-Each module has its own page in the options, listed on the left by where each part is on screen. Turn a module on or off with **Enabled** at the top of its page.
+The options have a page for each part of the interface, listed on the left. Some pages hold two modules, one under the other. Turn a module on or off with **Enabled** in its header.
 
-### Bars
+### Action bars
 
-- **Action bars**: Action Bars 1 to 8.
-- **Class bars**: Stance, Pet, Possess and Totem bars.
-- **Experience bar**: By default, hidden, shown on mouse hover and for a few seconds after gaining experience.
+Action Bars 1 to 8, and the class bars (Stance, Pet, Possess and Totem).
 
-### Frames
+### Unit frames
 
-- **Unit frames**: Player, pet, target, target of target, focus, party, raid manager and cast bar.
+- **Unit frames**: Player, pet, target, target of target, focus, party (classic and raid-style), raid frames, raid manager, boss frames, totem timers and cast bar.
 - **Personal Resource Display**: By default, fully visible in combat, half visible while health or resources regenerate, and hidden when everything is full. Every opacity can be changed (what counts as regenerating is set in the General page), and the bar text can show only in combat. Two dropdowns add the same conditions as Show when (mouse over it, mounted, with a target...), each with its own opacity: **Also show when** can only make the display more visible, and **Also hide when** can only make it less visible, even in combat. If both apply, hide wins. It can also be part of a hover group.
 
 ### Interface
 
-Chat (with its tabs and buttons), social button, quest tracker, Questie tracker, buffs, debuffs, bags and main menu.
+- **Interface**: Chat (with its tabs and buttons), social button, quest tracker, Questie tracker, buffs, debuffs, bags, main menu, queue status, reputation bar, durability figure, zone announcements (the big zone name when you enter one) and error messages (like "Not enough mana").
+- **Experience bar**: By default, hidden, shown on mouse hover and for a few seconds after gaining experience.
 
 ### Minimap
 
-Zone text, clock, calendar, tracking, mail, addon button, compass border, day/night icon and other addons' minimap buttons.
+The map itself, the minimap border, zone text, clock, calendar, tracking, mail, addon button, compass border, zoom buttons, instance difficulty, day/night icon and other addons' minimap buttons. **Map** covers everything inside the minimap: terrain, your arrow, party and quest markers, tracking dots and addon buttons. At 0% it fades out and is then hidden completely, so it can't be clicked or zoomed; hovering where it sits still shows it if **Mouse over it** is ticked. At a partial opacity the markers stay fully visible, because the game draws them at full opacity.
 
 ### Names
 
@@ -36,7 +35,7 @@ Zone text, clock, calendar, tracking, mail, addon button, compass border, day/ni
 
 ### Shown, Hidden or Show when
 
-In the Action bars, Class bars, Unit frames, Interface and Minimap modules, every element has a menu where it can be:
+In the Action bars, Unit frames, Interface and Minimap modules, every element has a menu where it can be:
 
 - **Shown**: the game's normal behavior. The addon doesn't touch the element.
 - **Hidden**: invisible, and it ignores the mouse. Keybinds of hidden action bars still work.
@@ -49,13 +48,15 @@ In the Action bars, Class bars, Unit frames, Interface and Minimap modules, ever
 
 Settings from older versions are kept: **On hover** is now Show when with **Mouse over it** ticked.
 
-**Hide glows too** (Action bars, needs Glowing Bars, on by default): some addons, like Glowing Bars, make glowing buttons ignore their bar's opacity so they always show. With this on, buttons on bars that UI Visibility hides or fades follow their bar, glow included. Bars set to Shown aren't affected.
+**Hide glows too** (Action bars, needs Glowing Bars, on by default): some addons, like Glowing Bars, make glowing buttons ignore their bar's opacity so they always show. With this on, buttons on bars that UI Visibility hides or fades follow their bar, glow included, on the action bars and the class bars. Bars set to Shown aren't affected.
 
 **Live Portraits**: if you use it, its 3D portraits hide together with their unit frame. Nothing to set up.
 
+Parts that your game version doesn't have aren't listed in the options.
+
 ### Hover groups
 
-**Hover groups** show elements together across modules: put elements from any of the five modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are four groups.
+**Hover groups** show elements together across modules: put elements from any of the four modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are eight groups.
 
 - Other elements can be in a group too (for example one in **Shown** mode): hovering them shows the rest of the group.
 - Elements in **Hidden** mode stay hidden.
@@ -101,7 +102,7 @@ UI Visibility only controls parts of the interface that the game is showing. Som
 
 ## Options and commands
 
-Options are in **Options > AddOns > UI Visibility**, and in a window with the same pages that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The pages are listed on the left: **General**, then **Bars** (Action bars, Class bars, XP bar), **Frames** (Unit frames, Resources), **Screen** (Interface, Minimap, Names) and **More** (Hover groups). Modules that are off show in grey. The General page has the options shared by every module: fade smoothness, clicks in combat, what counts as regenerating, settings for this character, language and help. Hover any option to see what it does.
+Options are in **Options > AddOns > UI Visibility**, and in a window with the same pages that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The pages are listed on the left: **General**, then **Action bars**, **Unit frames** (with the Personal Resource Display), **Interface** (with the experience bar), **Minimap**, **Names** and **Hover groups**. Modules that are off show in grey. The General page has the options shared by every module: fade smoothness, clicks in combat, what counts as regenerating, settings for this character, language and help. Hover any option to see what it does.
 
 - `/uiv`: Opens the options window
 - `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `groups`: Opens the page of that module
@@ -147,26 +148,25 @@ Controla cuándo se ven las partes de la interfaz en **WoW: Forever**, y te ayud
 
 ## Qué hace
 
-Cada módulo tiene su propia página en las opciones, listada a la izquierda según dónde está cada parte en la pantalla. Activa o desactiva un módulo con **Activado** arriba en su página.
+Las opciones tienen una página por cada parte de la interfaz, listadas a la izquierda. Algunas páginas tienen dos módulos, uno debajo del otro. Activa o desactiva un módulo con **Activado** en su encabezado.
 
-### Barras
+### Barras de acción
 
-- **Barras de acción**: Barras de acción 1 a 8.
-- **Barras de clase**: Barras de posturas, mascota, posesión y tótems.
-- **Barra de experiencia**: Por defecto, oculta, visible al pasar el mouse y unos segundos después de ganar experiencia.
+Barras de acción 1 a 8, y las barras de clase (posturas, mascota, posesión y tótems).
 
-### Marcos
+### Marcos de unidad
 
-- **Marcos de unidad**: Jugador, mascota, objetivo, objetivo del objetivo, foco, grupo, administrador de banda y barra de lanzamiento.
+- **Marcos de unidad**: Jugador, mascota, objetivo, objetivo del objetivo, foco, grupo (clásico y estilo banda), marcos de banda, administrador de banda, marcos de jefes, tiempos de tótems y barra de lanzamiento.
 - **Personal Resource Display**: Por defecto, totalmente visible en combate, a medias mientras se regenera la vida o el recurso, y oculto cuando todo está lleno. Cada opacidad se puede cambiar (qué cuenta como regeneración se elige en la página General), y el texto de las barras puede verse solo en combate. Dos menús agregan las mismas condiciones de Mostrar cuando (mouse encima, montado, con objetivo...), cada uno con su propia opacidad: **Mostrar también cuando** solo puede hacerlo más visible, y **Ocultar también cuando** solo puede hacerlo menos visible, incluso en combate. Si se cumplen ambos, gana ocultar. También puede estar en un grupo al apuntar.
 
 ### Interfaz
 
-Chat (con sus pestañas y botones), botón social, misiones, rastreador de Questie, beneficios, perjuicios, bolsas y menú principal.
+- **Interfaz**: Chat (con sus pestañas y botones), botón social, misiones, rastreador de Questie, beneficios, perjuicios, bolsas, menú principal, estado de cola, barra de reputación, figura de durabilidad, anuncios de zona (el nombre grande de la zona al entrar) y mensajes de error (como "No tienes suficiente maná").
+- **Barra de experiencia**: Por defecto, oculta, visible al pasar el mouse y unos segundos después de ganar experiencia.
 
 ### Minimapa
 
-Texto de zona, reloj, calendario, rastreo, correo, botón de addons, borde de brújula, ícono de día/noche y los botones de otros addons.
+El mapa, el borde del minimapa, texto de zona, reloj, calendario, rastreo, correo, botón de addons, borde de brújula, botones de zoom, dificultad de instancia, ícono de día/noche y los botones de otros addons. **Mapa** abarca todo lo que hay dentro del minimapa: terreno, tu flecha, marcadores de grupo y misiones, puntos de rastreo y botones de addons. Al 0% se desvanece y luego se oculta por completo, así que no se puede clickear ni hacer zoom; pasar el mouse donde está lo sigue mostrando si **Mouse encima** está marcado. Con una opacidad parcial los marcadores se ven completos, porque el juego los dibuja siempre opacos.
 
 ### Nombres
 
@@ -177,7 +177,7 @@ Texto de zona, reloj, calendario, rastreo, correo, botón de addons, borde de br
 
 ### Visible, Oculto o Mostrar cuando
 
-En los módulos de barras de acción, barras de clase, marcos de unidad, interfaz y minimapa, cada elemento tiene un menú donde puede estar:
+En los módulos de barras de acción, marcos de unidad, interfaz y minimapa, cada elemento tiene un menú donde puede estar:
 
 - **Visible**: el comportamiento normal del juego. El addon no toca el elemento.
 - **Oculto**: invisible, y no responde al mouse. Los atajos de teclado de las barras de acción ocultas siguen funcionando.
@@ -190,13 +190,15 @@ En los módulos de barras de acción, barras de clase, marcos de unidad, interfa
 
 Se mantiene la configuración de versiones anteriores: **Con el mouse** ahora es Mostrar cuando con **Mouse encima** marcado.
 
-**Ocultar brillos** (Barras de acción, necesita Glowing Bars, activado por defecto): algunos addons, como Glowing Bars, hacen que los botones que brillan ignoren la opacidad de su barra para verse siempre. Con esto activado, los botones de barras que UI Visibility oculta o desvanece siguen a su barra, brillo incluido. Las barras en Visible no se ven afectadas.
+**Ocultar brillos** (Barras de acción, necesita Glowing Bars, activado por defecto): algunos addons, como Glowing Bars, hacen que los botones que brillan ignoren la opacidad de su barra para verse siempre. Con esto activado, los botones de barras que UI Visibility oculta o desvanece siguen a su barra, brillo incluido, en las barras de acción y las de clase. Las barras en Visible no se ven afectadas.
 
 **Live Portraits**: si lo usas, sus retratos 3D se ocultan junto con su marco de unidad. No hay nada que configurar.
 
+Las partes que tu versión del juego no tiene no aparecen en las opciones.
+
 ### Grupos al apuntar
 
-Los **Grupos al apuntar** muestran juntos elementos de distintos módulos: pon en un grupo elementos de cualquiera de los cinco módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay cuatro grupos.
+Los **Grupos al apuntar** muestran juntos elementos de distintos módulos: pon en un grupo elementos de cualquiera de los cuatro módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay ocho grupos.
 
 - Los demás elementos también pueden estar en un grupo (por ejemplo uno en modo **Visible**): pasar el mouse sobre ellos muestra al resto del grupo.
 - Los elementos en modo **Oculto** siguen ocultos.
@@ -242,7 +244,7 @@ UI Visibility solo controla partes de la interfaz que el juego está mostrando. 
 
 ## Opciones y comandos
 
-Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas páginas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las páginas están a la izquierda: **General**, luego **Barras** (barras de acción, barras de clase, barra XP), **Marcos** (marcos de unidad, recursos), **Pantalla** (interfaz, minimapa, nombres) y **Más** (grupos). Los módulos desactivados se ven en gris. La página General tiene las opciones comunes a todos los módulos: suavidad del fundido, clics en combate, qué cuenta como regeneración, configuración de este personaje, idioma y ayuda. Pasa el mouse sobre cualquier opción para ver qué hace.
+Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas páginas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las páginas están a la izquierda: **General**, luego **Barras de acción**, **Marcos de unidad** (con el Personal Resource Display), **Interfaz** (con la barra de experiencia), **Minimapa**, **Nombres** y **Grupos**. Los módulos desactivados se ven en gris. La página General tiene las opciones comunes a todos los módulos: suavidad del fundido, clics en combate, qué cuenta como regeneración, configuración de este personaje, idioma y ayuda. Pasa el mouse sobre cualquier opción para ver qué hace.
 
 - `/uiv`: Abre la ventana de opciones
 - `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `grupos`: Abre la página de ese módulo

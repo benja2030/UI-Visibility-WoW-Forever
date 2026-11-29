@@ -1,6 +1,15 @@
 -- UI Visibility: minimap module
--- Elements around the minimap, using the element engine, plus the minimap
--- buttons that other addons add.
+-- The minimap itself and the elements around it, using the element engine,
+-- plus the minimap buttons that other addons add.
+--
+-- The map: everything inside the minimap. The game draws the terrain, your
+-- arrow, party and quest markers and tracking dots itself, and they ignore
+-- opacity, so at 0% the minimap is hidden for real (hideAtZero): faded out,
+-- then hidden; shown, then faded in. At a partial opacity the markers stay
+-- fully visible. Addon buttons on it go with it. Hovering where it sits
+-- still works (for "Mouse over it" and "Show them over the minimap").
+-- The border: the ring and the bar under the zone name, whichever this game
+-- version has.
 --
 -- Performance: the addon button search goes through every child of UIParent,
 -- so it runs only after login, a few times while addons finish loading,
@@ -16,6 +25,8 @@ ns.AddLocale("en", {
     mm_zone = "Zone text", mm_clock = "Clock", mm_calendar = "Calendar", mm_tracking = "Tracking",
     mm_mail = "Mail and indicators", mm_addons = "Addon button", mm_border = "Compass border",
     mm_daynight = "Day/night icon", mm_buttons = "Addon minimap buttons",
+    mm_map = "Map", mm_frame = "Minimap border", mm_zoom = "Zoom buttons",
+    mm_difficulty = "Instance difficulty",
     mm_note = "Missing an addon button? Find its name with /fstack, then /uiv add Name.",
     mm_addUsage = "usage: /uiv add FrameName (use /fstack to see the name)",
     mm_added = "added %s to the addon minimap buttons.",
@@ -33,6 +44,8 @@ ns.AddLocale("es", {
     mm_zone = "Texto de zona", mm_clock = "Reloj", mm_calendar = "Calendario", mm_tracking = "Rastreo",
     mm_mail = "Correo e indicadores", mm_addons = "Botón de addons", mm_border = "Borde de brújula",
     mm_daynight = "Ícono de día/noche", mm_buttons = "Botones de addons",
+    mm_map = "Mapa", mm_frame = "Borde del minimapa", mm_zoom = "Botones de zoom",
+    mm_difficulty = "Dificultad de instancia",
     mm_note = "¿Falta un botón de addon? Busca su nombre con /fstack y usa /uiv add Nombre.",
     mm_addUsage = "uso: /uiv add NombreDelMarco (usa /fstack para ver el nombre)",
     mm_added = "agregué %s a los botones de addons.",
@@ -114,6 +127,9 @@ local mod = ns.NewElementsModule({
     minimapHover = true, minimapHoverLabel = "mm_minimapHover",
     noteKey = "mm_note", showNote = true,
     elements = {
+        { key = "map",      label = "mm_map",      frame = "Minimap", hideAtZero = true },
+        { key = "frame",    label = "mm_frame",    optional = true, multi = true,
+          frames = { "MinimapBorder", "MinimapBorderTop", "MinimapCluster.BorderTop" } },
         { key = "zone",     label = "mm_zone",     frame = "MinimapCluster.ZoneTextButton" },
         { key = "clock",    label = "mm_clock",    frame = "TimeManagerClockButton" },
         { key = "calendar", label = "mm_calendar", frame = "GameTimeFrame" },
@@ -121,6 +137,10 @@ local mod = ns.NewElementsModule({
         { key = "mail",     label = "mm_mail",     frame = "MinimapCluster.IndicatorFrame" },
         { key = "addons",   label = "mm_addons",   frame = "AddonCompartmentFrame" },
         { key = "border",   label = "mm_border",   frame = "MinimapCompassTexture" },
+        { key = "zoom",     label = "mm_zoom",     optional = true, multi = true,
+          frames = { "Minimap.ZoomIn", "Minimap.ZoomOut", "MinimapZoomIn", "MinimapZoomOut" } },
+        { key = "difficulty", label = "mm_difficulty", optional = true,
+          frames = { "MinimapCluster.InstanceDifficulty", "MiniMapInstanceDifficulty" } },
         { key = "daynight", label = "mm_daynight", find = FindDayNight },
         { key = "buttons",  label = "mm_buttons",  find = FindAddonButtons, expensive = true, multi = true },
     },
@@ -129,6 +149,7 @@ local mod = ns.NewElementsModule({
         minimapHover = false,
         extraButtons = {},
         modes = {
+            map = "shown", frame = "shown", zoom = "shown", difficulty = "shown",
             zone = "shown", clock = "shown", calendar = "shown", tracking = "shown",
             mail = "shown", addons = "shown", border = "shown",
             daynight = "shown", buttons = "shown",
