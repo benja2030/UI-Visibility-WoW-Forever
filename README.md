@@ -6,7 +6,7 @@ Controls when parts of the interface are visible in **WoW: Forever**, and helps 
 
 ## What it does
 
-The options are grouped in tabs by where each part is on screen.
+Each module has its own page in the options, listed on the left by where each part is on screen. Turn a module on or off with **Enabled** at the top of its page.
 
 ### Bars
 
@@ -17,7 +17,7 @@ The options are grouped in tabs by where each part is on screen.
 ### Frames
 
 - **Unit frames**: Player, pet, target, target of target, focus, party, raid manager and cast bar.
-- **Personal Resource Display**: By default, fully visible in combat, half visible while health or resources regenerate, and hidden when everything is full. Every opacity can be changed, and the bar text can show only in combat. Two dropdowns add the same conditions as Show when (mouse over it, mounted, with a target...), each with its own opacity: **Also show when** can only make the display more visible, and **Also hide when** can only make it less visible, even in combat. If both apply, hide wins. It can also be part of a hover group.
+- **Personal Resource Display**: By default, fully visible in combat, half visible while health or resources regenerate, and hidden when everything is full. Every opacity can be changed (what counts as regenerating is set in the General page), and the bar text can show only in combat. Two dropdowns add the same conditions as Show when (mouse over it, mounted, with a target...), each with its own opacity: **Also show when** can only make the display more visible, and **Also hide when** can only make it less visible, even in combat. If both apply, hide wins. It can also be part of a hover group.
 
 ### Interface
 
@@ -41,10 +41,11 @@ In the Action bars, Class bars, Unit frames, Interface and Minimap modules, ever
 - **Shown**: the game's normal behavior. The addon doesn't touch the element.
 - **Hidden**: invisible, and it ignores the mouse. Keybinds of hidden action bars still work.
 - **Show when**: tick one or more conditions. The element shows while any of them is true:
-  - Mouse over it, in combat, out of combat, I have a target, my target is an enemy, in a group, in an instance, resting (inn or city), mounted, flying, swimming, moving, standing still, dragging a spell or item.
+  - Mouse over it, in combat, out of combat, regenerating (health or resource), I have a target, my target is an enemy, in a group, in an instance, resting (inn or city), mounted, flying, swimming, moving, standing still, dragging a spell or item.
   - Two opacities in the same menu: **when shown** (100% by default) and **otherwise** (0% by default). For example, a bar at 50% that goes to 100% when you hover it.
+  - **Regenerating** works like the Personal Resource Display, for any element: with it ticked, the element shows while your health or resource refills out of combat, at its own opacity (50% by default). For example, tick **In combat** and **Regenerating** for a frame at 100% in combat, 50% while regenerating and hidden when everything is full.
   - While it's invisible it can't be clicked, so you can't press a hidden ability by mistake. Keybinds always work.
-  - In combat, the game doesn't let addons change what can be clicked, so it's decided when combat starts: what's visible then (or appears because you're in combat) can be clicked. With **No clicks on invisible elements in combat** (on by default), anything invisible when combat starts stays unclickable until it ends, even if it shows on hover. Turn it off to keep those clickable during the fight.
+  - In combat, the game doesn't let addons change what can be clicked, so it's decided when combat starts: what's visible then (or appears because you're in combat) can be clicked. With **No clicks on invisible elements in combat** (General page, on by default, for every module), anything invisible when combat starts stays unclickable until it ends, even if it shows on hover. Turn it off to keep those clickable during the fight.
 
 Settings from older versions are kept: **On hover** is now Show when with **Mouse over it** ticked.
 
@@ -54,15 +55,16 @@ Settings from older versions are kept: **On hover** is now Show when with **Mous
 
 ### Hover groups
 
-Each module has **Show hover elements together**, but only for its own elements. **Hover groups** do the same across modules: put elements from any of the five modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are four groups.
+**Hover groups** show elements together across modules: put elements from any of the five modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are four groups.
 
 - Other elements can be in a group too (for example one in **Shown** mode): hovering them shows the rest of the group.
 - Elements in **Hidden** mode stay hidden.
 - A group needs at least two elements.
+- **Show hover elements together**, which older versions had in each module, is now done with hover groups. If you had it on, your settings were moved to a hover group.
 
 ### Settings per character
 
-In the General tab, under **Settings for this character**:
+In the General page, under **Settings for this character**:
 
 - **Use account-wide settings** (on by default): every character with it on shares the same settings. Turn it off to give a character its own, starting as a copy of the account-wide ones.
 - **Copy settings from**: copies the account-wide settings, or another character's own settings, to this character.
@@ -99,21 +101,21 @@ UI Visibility only controls parts of the interface that the game is showing. Som
 
 ## Options and commands
 
-Options are in **Options > AddOns > UI Visibility**, and in a window with the same tabs that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The tabs are **General, Bars, Frames, Interface, Minimap, Names and Hover groups**. The General tab lists every module with an **Open** button that goes to its tab. Hover any option to see what it does.
+Options are in **Options > AddOns > UI Visibility**, and in a window with the same pages that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The pages are listed on the left: **General**, then **Bars** (Action bars, Class bars, XP bar), **Frames** (Unit frames, Resources), **Screen** (Interface, Minimap, Names) and **More** (Hover groups). Modules that are off show in grey. The General page has the options shared by every module: fade smoothness, clicks in combat, what counts as regenerating, settings for this character, language and help. Hover any option to see what it does.
 
 - `/uiv`: Opens the options window
-- `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `groups`: Opens the tab with that module
+- `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `groups`: Opens the page of that module
 - `/uiv options`: Opens the pages in the game's Options menu
 - `/uiv help`: Opens the help window
 - `/uiv status`: Shows the state of every module
 - `/uiv perf`: Shows how long each module takes per update, to check its impact on performance
-- `/uiv debug`: Personal Resource Display timing details
+- `/uiv debug` (or `/uiv regen debug`): How regeneration is being detected, and its timing
 - `/uiv list`: Lists the addon minimap buttons found
 - `/uiv add Name`: Adds an addon minimap button that wasn't found
 - `/uiv remove Name`: Removes a button you added
 - `/uiv togglenames`: Hides all names above heads, or brings them back as they were
 
-The old commands still work: `/prdv`, `/xpbv`, `/cbv` and `/mev` open their tab.
+The old commands still work: `/prdv`, `/xpbv`, `/cbv` and `/mev` open their page.
 
 ### Addon minimap buttons
 
@@ -145,7 +147,7 @@ Controla cuándo se ven las partes de la interfaz en **WoW: Forever**, y te ayud
 
 ## Qué hace
 
-Las opciones están agrupadas en pestañas según dónde está cada parte en la pantalla.
+Cada módulo tiene su propia página en las opciones, listada a la izquierda según dónde está cada parte en la pantalla. Activa o desactiva un módulo con **Activado** arriba en su página.
 
 ### Barras
 
@@ -156,7 +158,7 @@ Las opciones están agrupadas en pestañas según dónde está cada parte en la 
 ### Marcos
 
 - **Marcos de unidad**: Jugador, mascota, objetivo, objetivo del objetivo, foco, grupo, administrador de banda y barra de lanzamiento.
-- **Personal Resource Display**: Por defecto, totalmente visible en combate, a medias mientras se regenera la vida o el recurso, y oculto cuando todo está lleno. Cada opacidad se puede cambiar, y el texto de las barras puede verse solo en combate. Dos menús agregan las mismas condiciones de Mostrar cuando (mouse encima, montado, con objetivo...), cada uno con su propia opacidad: **Mostrar también cuando** solo puede hacerlo más visible, y **Ocultar también cuando** solo puede hacerlo menos visible, incluso en combate. Si se cumplen ambos, gana ocultar. También puede estar en un grupo al apuntar.
+- **Personal Resource Display**: Por defecto, totalmente visible en combate, a medias mientras se regenera la vida o el recurso, y oculto cuando todo está lleno. Cada opacidad se puede cambiar (qué cuenta como regeneración se elige en la página General), y el texto de las barras puede verse solo en combate. Dos menús agregan las mismas condiciones de Mostrar cuando (mouse encima, montado, con objetivo...), cada uno con su propia opacidad: **Mostrar también cuando** solo puede hacerlo más visible, y **Ocultar también cuando** solo puede hacerlo menos visible, incluso en combate. Si se cumplen ambos, gana ocultar. También puede estar en un grupo al apuntar.
 
 ### Interfaz
 
@@ -180,10 +182,11 @@ En los módulos de barras de acción, barras de clase, marcos de unidad, interfa
 - **Visible**: el comportamiento normal del juego. El addon no toca el elemento.
 - **Oculto**: invisible, y no responde al mouse. Los atajos de teclado de las barras de acción ocultas siguen funcionando.
 - **Mostrar cuando**: marca una o más condiciones. El elemento se muestra mientras cualquiera se cumpla:
-  - Mouse encima, en combate, fuera de combate, tengo un objetivo, mi objetivo es enemigo, en grupo, en una instancia, descansando (posada o ciudad), montado, volando, nadando, en movimiento, quieto, arrastrando un hechizo u objeto.
+  - Mouse encima, en combate, fuera de combate, regenerando (vida o recurso), tengo un objetivo, mi objetivo es enemigo, en grupo, en una instancia, descansando (posada o ciudad), montado, volando, nadando, en movimiento, quieto, arrastrando un hechizo u objeto.
   - Dos opacidades en el mismo menú: **al mostrarse** (100% por defecto) y **el resto del tiempo** (0% por defecto). Por ejemplo, una barra al 50% que sube a 100% al pasar el mouse.
+  - **Regenerando** funciona como el Personal Resource Display, para cualquier elemento: si está marcado, el elemento se muestra mientras tu vida o recurso se recupera fuera de combate, con su propia opacidad (50% por defecto). Por ejemplo, marca **En combate** y **Regenerando** para un marco al 100% en combate, al 50% mientras regeneras y oculto cuando todo está lleno.
   - Mientras está invisible no se puede clickear, así que no puedes presionar una habilidad oculta por error. Los atajos de teclado siempre funcionan.
-  - En combate, el juego no deja que los addons cambien qué se puede clickear, así que se decide al empezar el combate: lo que se ve en ese momento (o aparece por estar en combate) se puede clickear. Con **Sin clics en lo invisible en combate** (activado por defecto), lo que esté invisible al empezar el combate no se puede clickear hasta que termine, aunque aparezca con el mouse. Desactívalo para poder clickearlos durante el combate.
+  - En combate, el juego no deja que los addons cambien qué se puede clickear, así que se decide al empezar el combate: lo que se ve en ese momento (o aparece por estar en combate) se puede clickear. Con **Sin clics en lo invisible en combate** (página General, activado por defecto, para todos los módulos), lo que esté invisible al empezar el combate no se puede clickear hasta que termine, aunque aparezca con el mouse. Desactívalo para poder clickearlos durante el combate.
 
 Se mantiene la configuración de versiones anteriores: **Con el mouse** ahora es Mostrar cuando con **Mouse encima** marcado.
 
@@ -193,15 +196,16 @@ Se mantiene la configuración de versiones anteriores: **Con el mouse** ahora es
 
 ### Grupos al apuntar
 
-Cada módulo tiene **Mostrar juntos al apuntar**, pero solo para sus propios elementos. Los **Grupos al apuntar** hacen lo mismo entre módulos: pon en un grupo elementos de cualquiera de los cinco módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay cuatro grupos.
+Los **Grupos al apuntar** muestran juntos elementos de distintos módulos: pon en un grupo elementos de cualquiera de los cinco módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay cuatro grupos.
 
 - Los demás elementos también pueden estar en un grupo (por ejemplo uno en modo **Visible**): pasar el mouse sobre ellos muestra al resto del grupo.
 - Los elementos en modo **Oculto** siguen ocultos.
 - Un grupo necesita al menos dos elementos.
+- **Mostrar juntos al apuntar**, que las versiones anteriores tenían en cada módulo, ahora se hace con los grupos. Si lo tenías activado, tu configuración pasó a un grupo.
 
 ### Configuración por personaje
 
-En la pestaña General, en **Configuración de este personaje**:
+En la página General, en **Configuración de este personaje**:
 
 - **Usar la configuración de la cuenta** (activado por defecto): todos los personajes que lo tienen activado comparten la misma configuración. Desactívalo para darle a un personaje la suya propia, que empieza como copia de la de la cuenta.
 - **Copiar configuración de**: copia a este personaje la configuración de la cuenta, o la configuración propia de otro personaje.
@@ -227,7 +231,7 @@ UI Visibility solo controla partes de la interfaz que el juego está mostrando. 
 - **Suavidad del fundido** (0 a 10) define qué tan rápido aparecen y desaparecen los elementos. 0 es instantáneo.
 - Las barras de acción y los marcos de unidad no se pueden cambiar por completo en combate: si cambias su modo en una pelea, se vuelven invisibles de inmediato, pero siguen respondiendo al mouse hasta que termina el combate.
 - El juego no deja a los addons saber dónde está la cabeza de un personaje en la pantalla, así que el nombre grande sigue al cursor en vez de reemplazar el nombre sobre la cabeza.
-- Disponible en inglés y español. Para ver el addon en español, elige "Español" en el menú de idioma de la pestaña General.
+- Disponible en inglés y español. Para ver el addon en español, elige "Español" en el menú de idioma de la página General.
 
 ## Instalación
 
@@ -238,21 +242,21 @@ UI Visibility solo controla partes de la interfaz que el juego está mostrando. 
 
 ## Opciones y comandos
 
-Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas pestañas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las pestañas son **General, Barras, Marcos, Interfaz, Minimapa, Nombres y Grupos**. La pestaña General muestra cada módulo con un botón **Abrir** que lleva a su pestaña. Pasa el mouse sobre cualquier opción para ver qué hace.
+Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas páginas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las páginas están a la izquierda: **General**, luego **Barras** (barras de acción, barras de clase, barra XP), **Marcos** (marcos de unidad, recursos), **Pantalla** (interfaz, minimapa, nombres) y **Más** (grupos). Los módulos desactivados se ven en gris. La página General tiene las opciones comunes a todos los módulos: suavidad del fundido, clics en combate, qué cuenta como regeneración, configuración de este personaje, idioma y ayuda. Pasa el mouse sobre cualquier opción para ver qué hace.
 
 - `/uiv`: Abre la ventana de opciones
-- `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `grupos`: Abre la pestaña con ese módulo
+- `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `grupos`: Abre la página de ese módulo
 - `/uiv opciones`: Abre las páginas en el menú de Opciones del juego
 - `/uiv ayuda`: Abre la ventana de ayuda
 - `/uiv estado`: Muestra el estado de cada módulo
 - `/uiv perf`: Muestra cuánto tarda cada módulo en cada actualización, para revisar su impacto en el rendimiento
-- `/uiv debug`: Detalles de tiempos del Personal Resource Display
+- `/uiv debug` (o `/uiv regen debug`): Cómo se está detectando la regeneración, y sus tiempos
 - `/uiv lista`: Muestra los botones de addons encontrados
 - `/uiv add Nombre`: Agrega un botón de addon que no se encontró
 - `/uiv remove Nombre`: Quita un botón que agregaste
 - `/uiv togglenames`: Oculta todos los nombres sobre la cabeza, o los vuelve a mostrar como estaban
 
-Los comandos antiguos siguen funcionando: `/prdv`, `/xpbv`, `/cbv` y `/mev` abren su pestaña.
+Los comandos antiguos siguen funcionando: `/prdv`, `/xpbv`, `/cbv` y `/mev` abren su página.
 
 ### Botones de addons
 

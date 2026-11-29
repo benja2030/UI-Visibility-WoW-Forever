@@ -1676,10 +1676,6 @@ function mod.BuildOptions(parent, y)
     local nameOn = function() return db().cursorName end
     local levelOn = function() return db().cursorName and db().showLevel end
 
-    add(ns.CreateCheck(parent, L.enabled, y,
-        function() return db().enabled end, function(v) mod.SetEnabled(v); refreshAll() end, { master = true }))
-    y = y - 40
-
     -- Name at the cursor
     ns.CreateSection(parent, L.nm_secName, y)
     y = y - 30

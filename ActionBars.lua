@@ -56,7 +56,7 @@ mod = ns.NewElementsModule({
     key = "actionbars", titleKey = "ab_title", tabKey = "tab_actionbars",
     noteKey = "ab_note",
     elements = elements,
-    defaults = { enabled = true, linkHover = false, modes = modes, keepButtons = true },
+    defaults = { enabled = true, modes = modes, keepButtons = true },
     extraOptions = function(parent, y, add, changed, isOn)
         add(ns.CreateCheck(parent, L.ab_keepButtons, y,
             function() return mod.db.keepButtons end,

@@ -126,12 +126,8 @@ function mod.BuildOptions(parent, y)
     local function refreshAll() for _, r in ipairs(refreshers) do r() end end
     local function set(key) return function(v) mod.db[key] = v; dirty = true; refreshAll() end end
 
-    add(ns.CreateCheck(parent, L.enabled, y,
-        function() return mod.db.enabled end, function(v) mod.SetEnabled(v); refreshAll() end, { master = true }))
-    y = y - 40
-
     ns.CreateSection(parent, L.xp_secShow, y)
-    y = y - 32
+    y = y - 34
     add(ns.CreateCheck(parent, L.xp_hover, y, function() return mod.db.hover end, set("hover"),
         { tooltip = L.xp_hover_tip }))
     y = y - 28

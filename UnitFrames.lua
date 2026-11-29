@@ -45,7 +45,6 @@ local mod = ns.NewElementsModule({
     },
     defaults = {
         enabled = true,
-        linkHover = false,
         modes = {
             player = "shown", pet = "shown", target = "shown", tot = "shown",
             focus = "shown", party = "shown", raid = "shown", castbar = "shown",

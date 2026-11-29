@@ -38,7 +38,6 @@ ns.AddLocale("en", {
     loaded = "active. Type /uiv to open the options.",
     oldAddon = "|cffff8800%s is also enabled.|r UI Visibility already includes it, so disable it in the AddOns list to avoid conflicts.",
     enabled = "Enabled",
-    modules = "Modules:",
     subtitle = "Controls when parts of the interface are visible.",
     languageLabel = "Language:",
     langReload = "language changed. Type /reload to apply it.",
@@ -48,10 +47,9 @@ ns.AddLocale("en", {
     help = "Help",
     tab_general = "General",
     generalTitle = "General options",
-    page_bars = "Bars",
-    page_frames = "Frames",
-    sec_modules = "Modules",
-    generalIntro = "Choose when each part of the interface shows. Turn modules on here and press Open to set them up.",
+    nav_bars = "Bars", nav_frames = "Frames", nav_screen = "Screen", nav_more = "More",
+    moduleToggle_tip = "Turns this module on or off. While it's off, the addon leaves this part of the interface as the game shows it.",
+    sec_combat = "Combat",
     desc_actionbars = "Hide your action bars, or choose when they show.",
     desc_bars = "Stance, pet, possess and totem bars.",
     desc_xp = "Shows the XP bar on hover and after gaining XP.",
@@ -76,13 +74,12 @@ ns.AddLocale("en", {
     prof_toOwn = "Give this character its own settings? It starts with a copy of the account-wide ones. The interface reloads.",
     prof_toAccount = "Use the account-wide settings on this character? Its own settings are kept in case you come back. The interface reloads.",
     prof_copyAsk = "Copy the settings of %s to this character? Its current settings are replaced. The interface reloads.",
-    open = "Open",
     fadeSmooth = "Fade smoothness",
     fadeNote = "0 is instant.",
     instant = "Instant",
     shown = "Shown", hidden = "Hidden", hover = "On hover",
     notFound = "not found",
-    st_off = "turned off. Turn it on in the General tab (/uiv).",
+    st_off = "turned off. Turn it on at the top of its page (/uiv).",
     helpTitle = "UI Visibility - Help",
     helpText = "If UI Visibility stops loading after a WoW: Forever update:\n\n"
         .. "1. At character select, open the AddOns list.\n\n"
@@ -93,7 +90,7 @@ ns.AddLocale("en", {
         .. "5. Save the file and restart the game.",
     helpCopy = "Click the box and press Ctrl+C to copy the command.",
     helpFooter = "If the addon doesn't load you can't open this window, so these steps are also in README.txt inside the addon folder.",
-    commands = "commands: /uiv, /uiv prd, /uiv xp, /uiv bars, /uiv actionbars, /uiv unitframes, /uiv interface, /uiv minimap, /uiv names, /uiv groups, /uiv options, /uiv help, /uiv status, /uiv perf, /uiv togglenames",
+    commands = "commands: /uiv, /uiv prd, /uiv xp, /uiv bars, /uiv actionbars, /uiv unitframes, /uiv interface, /uiv minimap, /uiv names, /uiv groups, /uiv regen, /uiv options, /uiv help, /uiv status, /uiv perf, /uiv togglenames",
     perf_none = "nothing measured yet. Try again in a few seconds.",
     perf_head = "%d updates in %.0f s (%.1f a second). Time per update, average and longest:",
     perf_line = "  %s: %.3f ms, longest %.2f ms%s",
@@ -104,7 +101,6 @@ ns.AddLocale("es", {
     loaded = "activo. Escribe /uiv para abrir las opciones.",
     oldAddon = "|cffff8800%s también está activado.|r UI Visibility ya lo incluye, así que desactívalo en la lista de AddOns para evitar conflictos.",
     enabled = "Activado",
-    modules = "Módulos:",
     subtitle = "Controla cuándo se ven las partes de la interfaz.",
     languageLabel = "Idioma:",
     langReload = "idioma cambiado. Escribe /reload para aplicarlo.",
@@ -114,10 +110,9 @@ ns.AddLocale("es", {
     help = "Ayuda",
     tab_general = "General",
     generalTitle = "Opciones generales",
-    page_bars = "Barras",
-    page_frames = "Marcos",
-    sec_modules = "Módulos",
-    generalIntro = "Elige cuándo se ve cada parte de la interfaz. Activa los módulos aquí y pulsa Abrir para configurarlos.",
+    nav_bars = "Barras", nav_frames = "Marcos", nav_screen = "Pantalla", nav_more = "Más",
+    moduleToggle_tip = "Activa o desactiva este módulo. Mientras está desactivado, el addon deja esta parte de la interfaz como la muestra el juego.",
+    sec_combat = "Combate",
     desc_actionbars = "Oculta tus barras de acción, o elige cuándo se ven.",
     desc_bars = "Barras de posturas, mascota, posesión y tótems.",
     desc_xp = "Muestra la barra de XP con el mouse y al ganar XP.",
@@ -142,13 +137,12 @@ ns.AddLocale("es", {
     prof_toOwn = "¿Dar a este personaje su propia configuración? Empieza con una copia de la de la cuenta. La interfaz se recarga.",
     prof_toAccount = "¿Usar la configuración de la cuenta en este personaje? Su configuración propia se guarda por si vuelves. La interfaz se recarga.",
     prof_copyAsk = "¿Copiar la configuración de %s a este personaje? Su configuración actual se reemplaza. La interfaz se recarga.",
-    open = "Abrir",
     fadeSmooth = "Suavidad del fundido",
     fadeNote = "0 es instantáneo.",
     instant = "Instantáneo",
     shown = "Visible", hidden = "Oculta", hover = "Con el mouse",
     notFound = "no encontrado",
-    st_off = "desactivado. Actívalo en la pestaña General (/uiv).",
+    st_off = "desactivado. Actívalo arriba en su página (/uiv).",
     helpTitle = "UI Visibility - Ayuda",
     helpText = "Si UI Visibility deja de cargar después de una actualización de WoW: Forever:\n\n"
         .. "1. En la selección de personaje, abre la lista de AddOns.\n\n"
@@ -159,7 +153,7 @@ ns.AddLocale("es", {
         .. "5. Guarda el archivo y reinicia el juego.",
     helpCopy = "Haz clic en el recuadro y presiona Ctrl+C para copiar el comando.",
     helpFooter = "Si el addon no carga no podrás abrir esta ventana, así que estos pasos también están en README.txt dentro de la carpeta del addon.",
-    commands = "comandos: /uiv, /uiv prd, /uiv xp, /uiv bars, /uiv actionbars, /uiv unitframes, /uiv interface, /uiv minimap, /uiv names, /uiv grupos, /uiv opciones, /uiv ayuda, /uiv estado, /uiv perf, /uiv togglenames",
+    commands = "comandos: /uiv, /uiv prd, /uiv xp, /uiv bars, /uiv actionbars, /uiv unitframes, /uiv interface, /uiv minimap, /uiv names, /uiv grupos, /uiv regen, /uiv opciones, /uiv ayuda, /uiv estado, /uiv perf, /uiv togglenames",
     perf_none = "todavía no hay nada medido. Inténtalo en unos segundos.",
     perf_head = "%d actualizaciones en %.0f s (%.1f por segundo). Tiempo por actualización, promedio y máximo:",
     perf_line = "  %s: %.3f ms, máximo %.2f ms%s",
@@ -188,14 +182,14 @@ function ns.Resolve(path)
     return nil
 end
 
--- Some frames answer with "secret" values that addons can't test (for
--- example parts of the target frame). This tells if a value is one of them.
 -- Whether another addon is loaded (for options that need it).
 function ns.IsAddOnLoaded(name)
     if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) and true or false end
     return IsAddOnLoaded and IsAddOnLoaded(name) and true or false
 end
 
+-- Some frames answer with "secret" values that addons can't test (for
+-- example parts of the target frame). This tells if a value is one of them.
 function ns.IsSecret(v)
     return issecretvalue ~= nil and issecretvalue(v)
 end
@@ -274,7 +268,7 @@ end
 -- goes straight down. An option that depends on the one above is indented,
 -- with a thin tree line to it (level 1, or 2 under that). Checkbox grids
 -- (opts.grid) keep the checkbox-then-name layout.
-ns.CONTROL_X = 320
+ns.CONTROL_X = 300
 local LABEL_X = 20
 local INDENT_STEP = 18
 
@@ -400,32 +394,43 @@ function ns.CreateHeader(parent, text, y)
     fs:SetText(text)
 end
 
--- Page header: icon, "UI Visibility" in gold, a dot and the page name in
--- white, over a dark band with a gold line that fades to the right.
--- Takes 44 pixels from the top of "parent".
-function ns.CreatePageHeader(parent, pageName)
+-- Page header: the page's icon, its name in gold and a one-line description,
+-- over a dark band with a gold line under it that fades to the right. A
+-- module's page also has the module's on/off switch on the right
+-- (opts.mod); opts.onToggle runs after it's clicked. Takes 60 pixels from
+-- the top of "parent". Returns a refresh function for the switch.
+--   opts: icon (texture path, cropped like a spell icon), desc, mod, onToggle
+function ns.CreatePageHeader(parent, title, opts)
+    opts = opts or {}
     local band = parent:CreateTexture(nil, "BACKGROUND")
-    band:SetPoint("TOPLEFT", 4, -2)
-    band:SetPoint("TOPRIGHT", -4, -2)
-    band:SetHeight(36)
+    band:SetPoint("TOPLEFT", 2, -2)
+    band:SetPoint("TOPRIGHT", -2, -2)
+    band:SetHeight(52)
     band:SetColorTexture(0, 0, 0, 0.45)
 
     local icon = parent:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(22, 22)
+    icon:SetSize(36, 36)
     icon:SetPoint("LEFT", band, "LEFT", 10, 0)
-    icon:SetTexture(ns.ICON)
+    icon:SetTexture(opts.icon or ns.ICON)
+    if opts.icon then icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
+    -- A thin dark frame around the icon, like the game's spell icons.
+    local iconBorder = parent:CreateTexture(nil, "BORDER")
+    iconBorder:SetPoint("TOPLEFT", icon, "TOPLEFT", -1, 1)
+    iconBorder:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 1, -1)
+    iconBorder:SetColorTexture(0, 0, 0, 0.9)
 
-    local title = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
-    title:SetText("UI Visibility")
+    local name = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    name:SetPoint("TOPLEFT", icon, "TOPRIGHT", 10, -1)
+    name:SetJustifyH("LEFT")
+    name:SetWordWrap(false)
+    name:SetText(title)
 
-    local dot = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    dot:SetPoint("LEFT", title, "RIGHT", 8, 0)
-    dot:SetText("\226\128\162") -- bullet
-
-    local name = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    name:SetPoint("LEFT", dot, "RIGHT", 8, 0)
-    name:SetText(pageName)
+    local desc = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    desc:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -5)
+    desc:SetJustifyH("LEFT")
+    desc:SetWordWrap(false)
+    desc:SetTextColor(0.75, 0.75, 0.75)
+    desc:SetText(opts.desc or "")
 
     local line = parent:CreateTexture(nil, "ARTWORK")
     line:SetPoint("TOPLEFT", band, "BOTTOMLEFT", 0, 0)
@@ -435,40 +440,60 @@ function ns.CreatePageHeader(parent, pageName)
     local ok = pcall(line.SetGradient, line, "HORIZONTAL",
         CreateColor(1, 0.82, 0, 0.9), CreateColor(1, 0.82, 0, 0))
     if not ok then line:SetColorTexture(1, 0.82, 0, 0.5) end
+
+    local mod = opts.mod
+    if not mod then
+        name:SetPoint("RIGHT", band, "RIGHT", -10, 0)
+        desc:SetPoint("RIGHT", band, "RIGHT", -10, 0)
+        return function() end
+    end
+
+    -- The module's switch: "Enabled" and a checkbox, both clickable.
+    local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+    check:SetSize(28, 28)
+    check:SetPoint("RIGHT", band, "RIGHT", -8, 0)
+    local label = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    label:SetPoint("RIGHT", check, "LEFT", -2, 1)
+    label:SetText(L.enabled)
+    check:SetHitRectInsets(-(math.ceil(label:GetStringWidth()) + 4), 0, 0, 0)
+    name:SetPoint("RIGHT", label, "LEFT", -12, 0)
+    desc:SetPoint("RIGHT", label, "LEFT", -12, 0)
+
+    local function Refresh()
+        local on = mod.db.enabled and true or false
+        check:SetChecked(on)
+        if on then label:SetTextColor(1, 0.82, 0) else label:SetTextColor(0.5, 0.5, 0.5) end
+        icon:SetDesaturated(not on)
+    end
+    check:SetScript("OnClick", function(self)
+        mod.SetEnabled(self:GetChecked() and true or false)
+        Refresh()
+        if opts.onToggle then opts.onToggle() end
+    end)
+    check:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(title, 1, 0.82, 0)
+        GameTooltip:AddLine(L.moduleToggle_tip, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    check:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return Refresh
 end
 
--- Title of a module inside a page that holds several modules: bigger than a
--- section title, over a dark band with a gold mark on the left. Takes 40
--- pixels.
-function ns.CreateModuleTitle(parent, text, y)
-    local band = parent:CreateTexture(nil, "BACKGROUND")
-    band:SetPoint("TOPLEFT", 8, y)
-    band:SetPoint("RIGHT", parent, "RIGHT", -8, 0)
-    band:SetHeight(32)
-    band:SetColorTexture(0, 0, 0, 0.35)
-
-    local mark = parent:CreateTexture(nil, "ARTWORK")
-    mark:SetPoint("TOPLEFT", band, "TOPLEFT", 0, 0)
-    mark:SetPoint("BOTTOMLEFT", band, "BOTTOMLEFT", 0, 0)
-    mark:SetWidth(3)
-    mark:SetColorTexture(1, 0.82, 0, 0.9)
-
-    local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
-    fs:SetPoint("LEFT", band, "LEFT", 12, 0)
-    fs:SetText(text)
-end
-
--- A section title with a thin line under it. Takes about 30 pixels.
--- A section title: gold, regular size, over a faint line.
+-- A section title: gold, over a line that fades to the right. Takes about
+-- 30 pixels.
 function ns.CreateSection(parent, text, y)
     local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     fs:SetPoint("TOPLEFT", 16, y - 2)
     fs:SetText(text)
     local line = parent:CreateTexture(nil, "ARTWORK")
-    line:SetColorTexture(1, 0.82, 0, 0.12)
+    line:SetColorTexture(1, 1, 1, 1)
     line:SetHeight(1)
     line:SetPoint("TOPLEFT", 16, y - 19)
     line:SetPoint("RIGHT", parent, "RIGHT", -16, 0)
+    local ok = pcall(line.SetGradient, line, "HORIZONTAL",
+        CreateColor(1, 0.82, 0, 0.35), CreateColor(1, 0.82, 0, 0.03))
+    if not ok then line:SetColorTexture(1, 0.82, 0, 0.15) end
 end
 
 -- Space between a note and the row below it. The same everywhere; enough for
@@ -486,7 +511,7 @@ function ns.CreateNote(parent, text, y, width)
     return math.ceil(fs:GetStringHeight())
 end
 
--- Icon of each module, shown in the General tab.
+-- Icon of each module, shown in the page list and the page headers.
 local MODULE_ICONS = {
     actionbars = "Interface\\Icons\\Ability_DualWield",
     bars       = "Interface\\Icons\\Ability_Warrior_DefensiveStance",
@@ -504,53 +529,6 @@ function ns.ModuleDescription(mod)
     local key = "desc_" .. mod.key
     local text = L[key]
     if text ~= key then return text end
-end
-
--- A row for the General tab: icon, name, description, Open button and the
--- checkbox that turns the module on or off. Takes 64 pixels: room for a
--- description of two lines in the regular font.
-local function CreateModuleRow(parent, mod, y, index, onOpen)
-    local row = CreateFrame("Frame", nil, parent)
-    row:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, y)
-    row:SetPoint("RIGHT", parent, "RIGHT", -8, 0)
-    row:SetHeight(60)
-
-    local band = row:CreateTexture(nil, "BACKGROUND")
-    band:SetAllPoints()
-    band:SetColorTexture(0, 0, 0, index % 2 == 1 and 0.35 or 0.2)
-
-    local icon = row:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(36, 36)
-    icon:SetPoint("LEFT", 8, 0)
-    icon:SetTexture(MODULE_ICONS[mod.key] or ns.ICON)
-    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-
-    local check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
-    check:SetSize(26, 26)
-    check:SetPoint("RIGHT", -6, 0)
-    check:SetScript("OnClick", function(self) mod.SetEnabled(self:GetChecked() and true or false) end)
-
-    local open = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
-    open:SetSize(76, 22)
-    open:SetPoint("RIGHT", check, "LEFT", -6, 0)
-    open:SetText(L.open)
-    open:SetScript("OnClick", function() onOpen(mod) end)
-
-    local title = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("TOPLEFT", icon, "TOPRIGHT", 10, -1)
-    title:SetPoint("RIGHT", open, "LEFT", -8, 0)
-    title:SetJustifyH("LEFT")
-    title:SetText(L[mod.titleKey])
-
-    local desc = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
-    desc:SetPoint("RIGHT", open, "LEFT", -8, 0)
-    desc:SetJustifyH("LEFT")
-    desc:SetTextColor(0.75, 0.75, 0.75)
-    desc:SetMaxLines(2)
-    desc:SetText(ns.ModuleDescription(mod) or "")
-
-    return function() check:SetChecked(mod.db.enabled) end
 end
 
 -- While a module's page is built (ns.buildingModule), every option on it is
@@ -739,8 +717,8 @@ end
 -- Settings per character
 -- UIVisibilityDB holds everything, account-wide:
 --   language, lastTab: always shared.
---   modules, fadeSmoothness: the account-wide settings (as in older versions).
---   chars["Name - Realm"] = { own = true/false, settings = { modules, fadeSmoothness } }:
+--   modules, fadeSmoothness, blockClicks: the account-wide settings.
+--   chars["Name - Realm"] = { own = true/false, settings = { modules, fadeSmoothness, blockClicks } }:
 --     a character with own = true uses its "settings" instead of the account-wide
 --     ones. Turning own off keeps them, in case it's turned on again.
 -- ns.settings is the table in use (UIVisibilityDB itself, or a character's).
@@ -776,7 +754,15 @@ local function CharDisplayName()
 end
 
 -- Points every module at a settings table ("settings.modules").
+-- "No clicks on invisible elements in combat" used to be in each module;
+-- now it's one setting, off if it was off in any module.
 local function BindSettings(settings)
+    if settings.blockClicks == nil then
+        settings.blockClicks = true
+        for _, m in pairs(settings.modules) do
+            if type(m) == "table" and m.blockClicks == false then settings.blockClicks = false end
+        end
+    end
     for _, mod in ipairs(ns.moduleList) do
         settings.modules[mod.key] = settings.modules[mod.key] or {}
         ApplyDefaults(settings.modules[mod.key], mod.defaults)
@@ -838,13 +824,14 @@ local function CopyOf(source)
     local db = UIVisibilityDB
     local from
     if source == "account" then
-        from = { modules = db.modules, fadeSmoothness = db.fadeSmoothness }
+        from = { modules = db.modules, fadeSmoothness = db.fadeSmoothness, blockClicks = db.blockClicks }
     else
         local char = db.chars[source]
         from = char and char.settings
     end
     if not from then return nil end
-    local copy = DeepCopy({ modules = from.modules or {}, fadeSmoothness = from.fadeSmoothness })
+    local copy = DeepCopy({ modules = from.modules or {}, fadeSmoothness = from.fadeSmoothness,
+        blockClicks = from.blockClicks })
     for _, mod in ipairs(ns.moduleList) do
         if mod.OnCopy and copy.modules[mod.key] then mod.OnCopy(copy.modules[mod.key], mod.db) end
     end
@@ -1109,7 +1096,7 @@ local function CreateBottomButtons(parent, anchorPoint, x, y)
 
     local helpButton = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     helpButton:SetSize(86, 24)
-    helpButton:SetPoint("LEFT", anchor, "RIGHT", 140, 0)
+    helpButton:SetPoint("LEFT", anchor, "RIGHT", 130, 0)
     helpButton:SetText(L.help)
     helpButton:SetScript("OnClick", ns.ShowHelp)
 end
@@ -1155,24 +1142,16 @@ local function FitContent(content)
     content:SetHeight(-lowest + 16)
 end
 
--- General page: modules with an Open button each, fade smoothness,
--- language and help. "openModule" decides where Open takes you.
-local function BuildGeneral(parent, y, openModule)
+-- General page: fade smoothness, combat clicks, regeneration, settings for
+-- this character, language and help. Modules are turned on and off at the
+-- top of their own page.
+local function BuildGeneral(parent, y)
     local refreshers = {}
-
-    y = y - ns.CreateNote(parent, L.generalIntro, y - 2) - ns.NOTE_GAP
-
-    ns.CreateSection(parent, L.sec_modules, y)
-    y = y - 32
-    for i, mod in ipairs(ns.moduleList) do
-        refreshers[#refreshers + 1] = CreateModuleRow(parent, mod, y, i, openModule)
-        y = y - 64
-    end
-    y = y - 12
+    local function add(r) refreshers[#refreshers + 1] = r end
 
     ns.CreateSection(parent, L.sec_appearance, y)
-    y = y - 34
-    refreshers[#refreshers + 1] = ns.CreateSlider(parent, L.fadeSmooth, y,
+    y = y - 38
+    add(ns.CreateSlider(parent, L.fadeSmooth, y,
         function() return ns.settings.fadeSmoothness end,
         function(v) ns.settings.fadeSmoothness = v end,
         0, 10,
@@ -1181,16 +1160,33 @@ local function BuildGeneral(parent, y, openModule)
             if v == 0 then return L.instant end
             return tostring(v)
         end,
-        { tooltip = L.fadeNote })
+        { tooltip = L.fadeNote }))
     y = y - 40
+
+    -- Shared by every module with Show when elements.
+    ns.CreateSection(parent, L.sec_combat, y)
+    y = y - 34
+    add(ns.CreateCheck(parent, L.blockClicks, y,
+        function() return ns.settings.blockClicks end,
+        function(v)
+            ns.settings.blockClicks = v
+            for _, m in ipairs(ns.elementModules) do m.MarkDirty() end
+        end,
+        { tooltip = L.blockClicks_tip }))
+    y = y - 44
+
+    ns.CreateSection(parent, L.sec_regen, y)
+    y = y - 32
+    y = ns.Regen.BuildOptions(parent, y, add)
+    y = y - 16
 
     -- Settings for this character
     ns.CreateSection(parent, L.sec_profile, y)
-    y = y - 30
+    y = y - 32
     local who = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     who:SetPoint("TOPLEFT", 20, y)
     who:SetText(string.format(L.prof_char, CharDisplayName()))
-    y = y - 22
+    y = y - 24
     local accountCheck
     accountCheck = ns.CreateCheck(parent, L.prof_accountWide, y,
         function() return not UsesOwn() end,
@@ -1198,11 +1194,11 @@ local function BuildGeneral(parent, y, openModule)
             SetOwnSettings(not v, function() accountCheck() end)
             accountCheck()
         end,
-        { tooltip = L.prof_accountWide_tip, width = 360, enabledIf = function() return ns.charKey ~= nil end })
-    refreshers[#refreshers + 1] = accountCheck
+        { tooltip = L.prof_accountWide_tip, enabledIf = function() return ns.charKey ~= nil end })
+    add(accountCheck)
     y = y - 32
-    refreshers[#refreshers + 1] = CreateCopyDropdown(parent, y)
-    y = y - 30
+    add(CreateCopyDropdown(parent, y))
+    y = y - 44
 
     ns.CreateSection(parent, L.sec_language, y)
     y = y - 42
@@ -1213,138 +1209,203 @@ end
 ---------------------------------------------------------------------------
 -- Pages
 ---------------------------------------------------------------------------
--- Modules are grouped into pages by where they are on screen. A page with
--- several modules shows them one under the other, each with its own title
--- and Enabled checkbox. The modules themselves stay separate, so their
--- settings and commands don't change. A module not listed here gets a page
--- of its own.
-local PAGE_LAYOUT = {
-    { key = "pg_bars",      titleKey = "page_bars",   modules = { "actionbars", "bars", "xp" } },
-    { key = "pg_frames",    titleKey = "page_frames", modules = { "unitframes", "prd" } },
-    { key = "pg_interface", modules = { "interface" } },
-    { key = "pg_minimap",   modules = { "minimap" } },
-    { key = "pg_names",     modules = { "names" } },
+-- One page per module, listed on the left of the window under a few
+-- headings, by where each part is on screen. A module not listed here goes
+-- under the last heading; a module with noPage (Regeneration) has its
+-- settings in the General page.
+local NAV_LAYOUT = {
+    { entries = { "general" } },
+    { heading = "nav_bars",   entries = { "actionbars", "bars", "xp" } },
+    { heading = "nav_frames", entries = { "unitframes", "prd" } },
+    { heading = "nav_screen", entries = { "interface", "minimap", "names" } },
+    { heading = "nav_more",   entries = { "groups" } },
 }
 
-local pages, pageByKey, pageOfModule
+-- Pages of older versions, which grouped several modules: opens the first.
+local OLD_PAGES = {
+    pg_bars = "actionbars", pg_frames = "unitframes", pg_interface = "interface",
+    pg_minimap = "minimap", pg_names = "names", pg_groups = "groups", pg_prd = "prd",
+}
 
-local function GetPages()
-    if pages then return pages end
-    pages, pageByKey, pageOfModule = {}, {}, {}
+local navSections, pageKeys
+
+local function GetNav()
+    if navSections then return navSections end
+    navSections, pageKeys = {}, {}
     local used = {}
-    local function addPage(page)
-        local mods = {}
-        for _, key in ipairs(page.modules) do
-            local mod = ns.moduleByKey[key]
-            if mod then mods[#mods + 1] = mod; used[key] = true end
+    local function entry(key)
+        used[key] = true
+        if key == "general" then
+            pageKeys.general = true
+            return { key = "general", label = L.tab_general, title = L.generalTitle }
         end
-        if #mods == 0 then return end
-        local entry = { key = page.key, mods = mods }
-        if page.titleKey and #mods > 1 then
-            entry.title, entry.tab = L[page.titleKey], L[page.titleKey]
-        else
-            entry.title, entry.tab = L[mods[1].titleKey], L[mods[1].tabKey]
-        end
-        pages[#pages + 1] = entry
-        pageByKey[entry.key] = entry
-        for _, mod in ipairs(mods) do pageOfModule[mod.key] = entry end
+        local mod = ns.moduleByKey[key]
+        if not mod or mod.noPage then return nil end
+        pageKeys[key] = true
+        return { key = key, label = L[mod.tabKey or mod.titleKey], title = L[mod.titleKey],
+            icon = MODULE_ICONS[key], mod = mod }
     end
-    for _, page in ipairs(PAGE_LAYOUT) do addPage(page) end
+    for _, section in ipairs(NAV_LAYOUT) do
+        local entries = {}
+        for _, key in ipairs(section.entries) do
+            local e = entry(key)
+            if e then entries[#entries + 1] = e end
+        end
+        if #entries > 0 then navSections[#navSections + 1] = { heading = section.heading, entries = entries } end
+    end
     for _, mod in ipairs(ns.moduleList) do
-        if not used[mod.key] then addPage({ key = "pg_" .. mod.key, modules = { mod.key } }) end
+        if not used[mod.key] then
+            local e = entry(mod.key)
+            if e then table.insert(navSections[#navSections].entries, e) end
+        end
     end
-    return pages
+    return navSections
 end
 
--- Turns a module key or a page key into a page key ("general" stays).
+-- Turns a module key (or an old page key) into the key of its page.
 local function PageKeyFor(key)
-    GetPages()
-    if key == "general" or pageByKey[key] then return key end
-    if pageOfModule[key] then return pageOfModule[key].key end
+    GetNav()
+    key = OLD_PAGES[key] or key
+    if key and pageKeys[key] then return key end
     return "general"
 end
 
--- Builds a page's options into "parent". Returns a refresh function.
-local function BuildPage(page, parent, y)
-    if #page.mods == 1 then
-        local mod = page.mods[1]
-        local desc = ns.ModuleDescription(mod)
-        if desc then y = y - ns.CreateNote(parent, desc, y - 2) - ns.NOTE_GAP end
+-- Builds a page into "frame": header, then its options in a scrolling area.
+-- "afterToggle" runs after the module's switch is clicked. Returns a
+-- refresh function.
+local function BuildPane(key, frame, afterToggle)
+    local mod = ns.moduleByKey[key]
+    local content, refresh, full
+    local headerRefresh
+    if key == "general" or not mod then
+        headerRefresh = ns.CreatePageHeader(frame, L.generalTitle, { desc = L.subtitle })
+        content = CreateScrollArea(frame, -62)
+        refresh = BuildGeneral(content, -6)
+    else
+        headerRefresh = ns.CreatePageHeader(frame, L[mod.titleKey], {
+            icon = MODULE_ICONS[key], desc = ns.ModuleDescription(mod), mod = mod,
+            onToggle = function()
+                full()
+                if afterToggle then afterToggle() end
+            end,
+        })
+        content = CreateScrollArea(frame, -62)
         ns.buildingModule = mod
-        local refresh = mod.BuildOptions(parent, y)
+        refresh = mod.BuildOptions(content, -6)
         ns.buildingModule = nil
-        return refresh
     end
-    local refreshers, blocks = {}, {}
-    for i, mod in ipairs(page.mods) do
-        local block = CreateFrame("Frame", nil, parent)
-        block:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, y)
-        block:SetPoint("RIGHT", parent, "RIGHT", 0, 0)
-        block:SetHeight(1)
-        ns.CreateModuleTitle(block, L[mod.titleKey], -2)
-        local top = -44
-        local desc = ns.ModuleDescription(mod)
-        if desc then top = top - ns.CreateNote(block, desc, top) - ns.NOTE_GAP end
-        ns.buildingModule = mod
-        refreshers[#refreshers + 1] = mod.BuildOptions(block, top)
-        ns.buildingModule = nil
-        FitContent(block)
-        y = y - block:GetHeight() - 20
-        blocks[i] = block
+    FitContent(content)
+    full = function()
+        headerRefresh()
+        refresh()
+        FitContent(content)
     end
-    return function()
-        for _, r in ipairs(refreshers) do r() end
-        for _, block in ipairs(blocks) do FitContent(block) end
-    end
+    return full
 end
 
 ---------------------------------------------------------------------------
--- Floating options window with one tab per page (/uiv)
+-- Floating options window (/uiv): pages listed on the left
 ---------------------------------------------------------------------------
 local window
-local tabs, panes, paneRefresh = {}, {}, {}
-local WINDOW_WIDTH = 460
-local TABS_PER_ROW = 4
-local paneTop = -92 -- set in CreateWindow from the number of tab rows
+local navButtons, panes, paneRefresh = {}, {}, {}
+local WINDOW_WIDTH, WINDOW_HEIGHT = 740, 600
+local NAV_WIDTH = 176
 
 local SelectTab
 
-local function BuildPane(key, parent)
-    if key == "general" then
-        return BuildGeneral(parent, -4, function(mod) SelectTab(mod.key) end)
+-- Colors of the list: the open page in gold with a mark on its left,
+-- modules that are off in grey.
+local function RefreshNav()
+    for key, b in pairs(navButtons) do
+        local selected = key == ns.db.lastTab
+        b.selected:SetShown(selected)
+        b.mark:SetShown(selected)
+        local mod = ns.moduleByKey[key]
+        local off = mod and not mod.db.enabled or false
+        if selected then
+            b.text:SetTextColor(1, 0.82, 0)
+        elseif off then
+            b.text:SetTextColor(0.5, 0.5, 0.5)
+        else
+            b.text:SetTextColor(1, 1, 1)
+        end
+        b.icon:SetDesaturated(off)
+        b.icon:SetAlpha(off and 0.6 or 1)
     end
-    return BuildPage(pageByKey[key], parent, -4)
+end
+
+local function CreateNavButton(parent, entry, y)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetPoint("TOPLEFT", 4, y)
+    b:SetPoint("RIGHT", parent, "RIGHT", -4, 0)
+    b:SetHeight(24)
+
+    b.selected = b:CreateTexture(nil, "BACKGROUND")
+    b.selected:SetAllPoints()
+    b.selected:SetColorTexture(1, 0.82, 0, 0.14)
+    b.mark = b:CreateTexture(nil, "ARTWORK")
+    b.mark:SetPoint("TOPLEFT")
+    b.mark:SetPoint("BOTTOMLEFT")
+    b.mark:SetWidth(2)
+    b.mark:SetColorTexture(1, 0.82, 0, 0.9)
+    b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetSize(18, 18)
+    b.icon:SetPoint("LEFT", 8, 0)
+    b.icon:SetTexture(entry.icon or ns.ICON)
+    if entry.icon then b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
+
+    b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    b.text:SetPoint("LEFT", b.icon, "RIGHT", 7, 0)
+    b.text:SetPoint("RIGHT", -4, 0)
+    b.text:SetJustifyH("LEFT")
+    b.text:SetWordWrap(false)
+    b.text:SetText(entry.label)
+
+    b:SetScript("OnClick", function() SelectTab(entry.key) end)
+    return b
 end
 
 function SelectTab(key)
     key = PageKeyFor(key)
     ns.db.lastTab = key
-    for k, button in pairs(tabs) do
-        if k == key then button:LockHighlight() else button:UnlockHighlight() end
-    end
     for k, pane in pairs(panes) do pane:SetShown(k == key) end
     if not panes[key] then
+        -- Built the first time it's opened. Later, showing it refreshes it.
         local pane = CreateFrame("Frame", nil, window)
-        pane:SetPoint("TOPLEFT", 0, paneTop)
-        pane:SetPoint("BOTTOMRIGHT", 0, 8)
-        local pageName = key == "general" and L.generalTitle or pageByKey[key].title
-        ns.CreatePageHeader(pane, pageName)
-        local content = CreateScrollArea(pane, -46)
-        local refresh = BuildPane(key, content)
-        FitContent(content)
-        paneRefresh[key] = function() refresh(); FitContent(content) end
+        pane:SetPoint("TOPLEFT", NAV_WIDTH + 16, -28)
+        pane:SetPoint("BOTTOMRIGHT", -8, 8)
+        paneRefresh[key] = BuildPane(key, pane, RefreshNav)
         pane:SetScript("OnShow", function() paneRefresh[key]() end)
         panes[key] = pane
+        paneRefresh[key]()
     end
-    paneRefresh[key]()
+    RefreshNav()
+end
+
+local function AddonVersion()
+    local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    if not get then return nil end
+    local ok, v = pcall(get, ADDON_NAME, "Version")
+    if ok and type(v) == "string" then return v end
 end
 
 local function CreateWindow()
-    window = CreateFrame("Frame", "UIVisibilityWindow", UIParent, "BasicFrameTemplateWithInset")
-    window:SetSize(WINDOW_WIDTH, 560)
+    -- The game's window with a round portrait, or a plain one if this client
+    -- doesn't have it.
+    local ok, frame = pcall(CreateFrame, "Frame", "UIVisibilityWindow", UIParent, "PortraitFrameTemplate")
+    local hasPortrait = ok and frame ~= nil
+    if not hasPortrait then
+        frame = CreateFrame("Frame", "UIVisibilityWindow", UIParent, "BasicFrameTemplateWithInset")
+    end
+    window = frame
+    window:SetSize(WINDOW_WIDTH, WINDOW_HEIGHT)
     window:SetPoint("CENTER")
     window:SetFrameStrata("DIALOG")
+    window:SetToplevel(true)
     window:SetMovable(true)
+    window:SetClampedToScreen(true)
     window:EnableMouse(true)
     window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving)
@@ -1352,32 +1413,57 @@ local function CreateWindow()
     window:Hide()
     tinsert(UISpecialFrames, "UIVisibilityWindow")
 
-    local title = window:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    title:SetPoint("TOP", 8, -6)
-    title:SetText("UI Visibility")
-    local icon = window:CreateTexture(nil, "OVERLAY")
-    icon:SetSize(16, 16)
-    icon:SetPoint("RIGHT", title, "LEFT", -4, 0)
-    icon:SetTexture(ns.ICON)
-
-    -- Tabs: General first, then one per page, in rows of four.
-    local keys = { { key = "general", label = L.tab_general } }
-    for _, page in ipairs(GetPages()) do
-        keys[#keys + 1] = { key = page.key, label = page.tab }
+    local titled = false
+    if hasPortrait then
+        if window.SetTitle then titled = pcall(window.SetTitle, window, "UI Visibility") end
+        local portraitSet = false
+        if window.SetPortraitToAsset then portraitSet = pcall(window.SetPortraitToAsset, window, ns.ICON) end
+        if not portraitSet then
+            local p = window.PortraitContainer and window.PortraitContainer.portrait or window.portrait
+            if p then pcall(p.SetTexture, p, ns.ICON) end
+        end
     end
-    local rows = math.ceil(#keys / TABS_PER_ROW)
-    paneTop = -36 - rows * 28
-    window:SetHeight(580 + rows * 28)
-    local width = (WINDOW_WIDTH - 24 - (TABS_PER_ROW - 1) * 4) / TABS_PER_ROW
-    for i, item in ipairs(keys) do
-        local row = math.floor((i - 1) / TABS_PER_ROW)
-        local col = (i - 1) % TABS_PER_ROW
-        local button = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
-        button:SetSize(width, 24)
-        button:SetPoint("TOPLEFT", 12 + col * (width + 4), -30 - row * 28)
-        button:SetText(item.label)
-        button:SetScript("OnClick", function() SelectTab(item.key) end)
-        tabs[item.key] = button
+    if not titled then
+        local title = window:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        title:SetPoint("TOP", 0, -6)
+        title:SetText("UI Visibility")
+    end
+
+    -- Version, in the corner next to the portrait.
+    local version = AddonVersion()
+    if version then
+        local v = window:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        v:SetPoint("TOPLEFT", hasPortrait and 64 or 16, -40)
+        v:SetText("v" .. version)
+    end
+
+    -- Page list: a darker column with a faint gold edge.
+    local nav = CreateFrame("Frame", nil, window)
+    nav:SetPoint("TOPLEFT", 8, -62)
+    nav:SetPoint("BOTTOMLEFT", 8, 8)
+    nav:SetWidth(NAV_WIDTH)
+    local navBg = nav:CreateTexture(nil, "BACKGROUND")
+    navBg:SetAllPoints()
+    navBg:SetColorTexture(0, 0, 0, 0.4)
+    local edge = nav:CreateTexture(nil, "ARTWORK")
+    edge:SetPoint("TOPRIGHT")
+    edge:SetPoint("BOTTOMRIGHT")
+    edge:SetWidth(1)
+    edge:SetColorTexture(1, 0.82, 0, 0.25)
+
+    local y = -6
+    for i, section in ipairs(GetNav()) do
+        if section.heading then
+            if i > 1 then y = y - 8 end
+            local heading = nav:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+            heading:SetPoint("TOPLEFT", 10, y)
+            heading:SetText(L[section.heading])
+            y = y - 16
+        end
+        for _, entry in ipairs(section.entries) do
+            navButtons[entry.key] = CreateNavButton(nav, entry, y)
+            y = y - 24
+        end
     end
 end
 
@@ -1401,6 +1487,7 @@ end
 ---------------------------------------------------------------------------
 -- Pages in the game's Options > AddOns
 ---------------------------------------------------------------------------
+-- The General page, with one sub-page per page of the window.
 local function RegisterSettings()
     if not (Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory) then
         return
@@ -1408,36 +1495,23 @@ local function RegisterSettings()
 
     local main = CreateFrame("Frame")
     main:Hide()
-    ns.CreatePageHeader(main, L.generalTitle)
-
+    local mainRefresh = BuildPane("general", main)
+    main:SetScript("OnShow", mainRefresh)
     ns.settingsCategory = Settings.RegisterCanvasLayoutCategory(main, "UI Visibility")
 
-    -- One sub-page per page of the window.
-    local categoryOfPage = {}
     if Settings.RegisterCanvasLayoutSubcategory then
-        for _, entry in ipairs(GetPages()) do
-            local page = CreateFrame("Frame")
-            page:Hide()
-            ns.CreatePageHeader(page, entry.title)
-            local content = CreateScrollArea(page, -46)
-            local refresh = BuildPage(entry, content, -8)
-            page:SetScript("OnShow", function() refresh(); FitContent(content) end)
-            categoryOfPage[entry.key] = Settings.RegisterCanvasLayoutSubcategory(ns.settingsCategory, page, entry.title)
+        for _, section in ipairs(GetNav()) do
+            for _, entry in ipairs(section.entries) do
+                if entry.key ~= "general" then
+                    local page = CreateFrame("Frame")
+                    page:Hide()
+                    local refresh = BuildPane(entry.key, page)
+                    page:SetScript("OnShow", refresh)
+                    Settings.RegisterCanvasLayoutSubcategory(ns.settingsCategory, page, entry.title)
+                end
+            end
         end
     end
-
-    -- "Open" goes to the module's page, or to its tab in the window if
-    -- sub-pages aren't available.
-    local mainContent = CreateScrollArea(main, -46)
-    local mainRefresh = BuildGeneral(mainContent, -8, function(mod)
-        local category = categoryOfPage[PageKeyFor(mod.key)]
-        if category and Settings.OpenToCategory then
-            local ok = pcall(Settings.OpenToCategory, category:GetID())
-            if ok then return end
-        end
-        ns.OpenWindow(mod.key)
-    end)
-    main:SetScript("OnShow", function() mainRefresh(); FitContent(mainContent) end)
 
     Settings.RegisterAddOnCategory(ns.settingsCategory)
 end
@@ -1558,6 +1632,7 @@ local TAB_ALIASES = {
     interface = "interface", interfaz = "interface",
     names = "names", nombres = "names",
     groups = "groups", grupos = "groups",
+    regen = "regen", regeneration = "regen", regeneracion = "regen",
     general = "general",
 }
 

@@ -8,6 +8,7 @@
 ## OptionalDeps: Questie
 Core.lua
 Elements.lua
+Regen.lua
 PRD.lua
 XPBar.lua
 ClassBars.lua

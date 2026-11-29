@@ -44,25 +44,27 @@ local LINGER = 0.5 -- seconds an element stays visible after the mouse leaves
 -- Opacity choices, in percent.
 local ALPHA_ON_VALUES = { 100, 90, 80, 70, 60, 50 }
 local ALPHA_OFF_VALUES = { 0, 10, 20, 30, 40, 50, 60, 70, 80 }
+local ALPHA_REGEN_VALUES = { 100, 90, 80, 70, 60, 50, 40, 30, 20, 10 }
 
 ns.AddLocale("en", {
-    linkHover = "Show hover elements together",
-    linkHover_tip = "Hovering any element that shows with \"Mouse over it\" shows all of them at once.",
     minimapHover_tip = "Hovering the minimap shows every element that shows with \"Mouse over it\".",
     sec_options = "Options",
     sec_elements = "Elements",
-    modesNote = "Hidden: invisible and not clickable. Show when: shows while any ticked condition is true, at the opacity you choose.",
+    modesNote = "Hidden: invisible and not clickable. Show when: shows while any ticked condition is true, at the opacity you choose. "
+        .. "Regenerating can have its own opacity, for example 100% in combat and 50% while regenerating.",
     modesHeader = "Elements",
     custom = "Show when",
     showWhen = "Show when (any of these)",
     alphaOnMenu = "Opacity when shown: %d%%",
     alphaOffMenu = "Opacity otherwise: %d%%",
+    alphaRegenMenu = "Opacity while regenerating: %d%%",
     cond_none = "No condition",
     cond_off = "None",
     cond_more = "%s +%d",
     cond_hover = "Mouse over it",       cond_hover_s = "On hover",
     cond_combat = "In combat",          cond_combat_s = "In combat",
     cond_nocombat = "Out of combat",    cond_nocombat_s = "Out of combat",
+    cond_regen = "Regenerating (health or resource)", cond_regen_s = "Regenerating",
     cond_target = "I have a target",    cond_target_s = "Target",
     cond_enemy = "My target is an enemy", cond_enemy_s = "Enemy target",
     cond_group = "In a group",          cond_group_s = "Group",
@@ -87,23 +89,24 @@ ns.AddLocale("en", {
         .. "Off: it can be clicked during the whole fight, even while invisible. Keybinds always work. Out of combat, invisible elements are never clickable.",
 })
 ns.AddLocale("es", {
-    linkHover = "Mostrar juntos al apuntar",
-    linkHover_tip = "Apuntar a cualquier elemento que se muestra con \"Mouse encima\" muestra todos a la vez.",
     minimapHover_tip = "Apuntar al minimapa muestra todos los elementos que se muestran con \"Mouse encima\".",
     sec_options = "Opciones",
     sec_elements = "Elementos",
-    modesNote = "Oculto: invisible y no se puede clickear. Mostrar cuando: se muestra mientras se cumpla una condición marcada, con la opacidad que elijas.",
+    modesNote = "Oculto: invisible y no se puede clickear. Mostrar cuando: se muestra mientras se cumpla una condición marcada, con la opacidad que elijas. "
+        .. "Regenerando puede tener su propia opacidad, por ejemplo 100% en combate y 50% al regenerar.",
     modesHeader = "Elementos",
     custom = "Mostrar cuando",
     showWhen = "Mostrar cuando (cualquiera)",
     alphaOnMenu = "Opacidad al mostrarse: %d%%",
     alphaOffMenu = "Opacidad el resto del tiempo: %d%%",
+    alphaRegenMenu = "Opacidad al regenerar: %d%%",
     cond_none = "Sin condición",
     cond_off = "Ninguna",
     cond_more = "%s +%d",
     cond_hover = "Mouse encima",        cond_hover_s = "Con el mouse",
     cond_combat = "En combate",         cond_combat_s = "En combate",
     cond_nocombat = "Fuera de combate", cond_nocombat_s = "Fuera de combate",
+    cond_regen = "Regenerando (vida o recurso)", cond_regen_s = "Regenerando",
     cond_target = "Tengo un objetivo",  cond_target_s = "Objetivo",
     cond_enemy = "Mi objetivo es enemigo", cond_enemy_s = "Objetivo enemigo",
     cond_group = "En grupo",            cond_group_s = "Grupo",
@@ -152,6 +155,9 @@ local CONDITIONS = {
     { key = "hover" },
     { key = "combat",   test = InCombat },
     { key = "nocombat", test = function() return not InCombat() end },
+    -- Out of combat with health or a resource not full (Regen.lua). Elements
+    -- can give it its own opacity.
+    { key = "regen",    test = function() return ns.Regen ~= nil and ns.Regen.IsRegenerating() end },
     { key = "target",   test = function() return Ask(UnitExists, "target") end },
     { key = "enemy",    test = function() return Ask(UnitCanAttack, "player", "target") end },
     { key = "group",    test = function() return Ask(IsInGroup) end },
@@ -197,7 +203,8 @@ ns.ConditionTrue = ConditionTrue
 -- Show when conditions as checkboxes, and two submenus for the opacity.
 -- "api" gives the element's current settings and how to change them:
 --   summary(), mode(), setMode(v), hasCond(c), toggleCond(c),
---   alphaOn(), alphaOff(), setAlphaOn(v), setAlphaOff(v)
+--   alphaOn(), alphaOff(), setAlphaOn(v), setAlphaOff(v),
+--   alphaRegen(), setAlphaRegen(v) (opacity while only Regenerating is true)
 --   optional: enabled() (false greys it out), tooltip (text for the label)
 -- Uses the game's current menu (WowStyle1DropdownTemplate), or the older
 -- UIDropDownMenu if this client doesn't have it.
@@ -239,6 +246,14 @@ function ns.CreateVisibilityDropdown(parent, label, y, api)
                 onMenu:CreateRadio(v .. "%",
                     function() return api.alphaOn() == v end,
                     function() api.setAlphaOn(v) end)
+            end
+            if api.hasCond("regen") then
+                local regenMenu = root:CreateButton(string.format(L.alphaRegenMenu, api.alphaRegen()))
+                for _, v in ipairs(ALPHA_REGEN_VALUES) do
+                    regenMenu:CreateRadio(v .. "%",
+                        function() return api.alphaRegen() == v end,
+                        function() api.setAlphaRegen(v) end)
+                end
             end
             local offMenu = root:CreateButton(string.format(L.alphaOffMenu, api.alphaOff()))
             for _, v in ipairs(ALPHA_OFF_VALUES) do
@@ -298,19 +313,29 @@ function ns.CreateVisibilityDropdown(parent, label, y, api)
                 info.func = function() api.toggleCond(cond.key); ShowSummary() end
                 UIDropDownMenu_AddButton(info, level)
             end
-            for _, sub in ipairs({ "on", "off" }) do
+            local subs = { "on", "off" }
+            if api.hasCond("regen") then subs = { "on", "regen", "off" } end
+            for _, sub in ipairs(subs) do
                 local info = UIDropDownMenu_CreateInfo()
-                info.text = sub == "on" and string.format(L.alphaOnMenu, api.alphaOn())
-                    or string.format(L.alphaOffMenu, api.alphaOff())
+                if sub == "on" then
+                    info.text = string.format(L.alphaOnMenu, api.alphaOn())
+                elseif sub == "regen" then
+                    info.text = string.format(L.alphaRegenMenu, api.alphaRegen())
+                else
+                    info.text = string.format(L.alphaOffMenu, api.alphaOff())
+                end
                 info.hasArrow = true
                 info.notCheckable = true
                 info.menuList = sub
                 UIDropDownMenu_AddButton(info, level)
             end
         else
-            local values = menuList == "on" and ALPHA_ON_VALUES or ALPHA_OFF_VALUES
-            local get = menuList == "on" and api.alphaOn or api.alphaOff
-            local set = menuList == "on" and api.setAlphaOn or api.setAlphaOff
+            local values, get, set = ALPHA_OFF_VALUES, api.alphaOff, api.setAlphaOff
+            if menuList == "on" then
+                values, get, set = ALPHA_ON_VALUES, api.alphaOn, api.setAlphaOn
+            elseif menuList == "regen" then
+                values, get, set = ALPHA_REGEN_VALUES, api.alphaRegen, api.setAlphaRegen
+            end
             for _, v in ipairs(values) do
                 local info = UIDropDownMenu_CreateInfo()
                 info.text = v .. "%"
@@ -334,6 +359,7 @@ end
 -- module's own rules (the PRD's Also show when and Also hide when).
 -- "api": has(c), toggle(c), alpha(), setAlpha(v), alphaValues (list of
 -- percents), alphaLabel (text with %d for the current opacity).
+-- Optional: skip (a condition key left out of the list).
 local conditionDropdownCount = 0
 
 local function ConditionSummary(api)
@@ -364,9 +390,11 @@ function ns.CreateConditionDropdown(parent, label, y, api)
         local KEEP_OPEN = MenuResponse and MenuResponse.Refresh
         dropdown:SetupMenu(function(_, root)
             for _, cond in ipairs(CONDITIONS) do
-                root:CreateCheckbox(L["cond_" .. cond.key],
-                    function() return api.has(cond.key) end,
-                    function() api.toggle(cond.key); return KEEP_OPEN end)
+                if cond.key ~= api.skip then
+                    root:CreateCheckbox(L["cond_" .. cond.key],
+                        function() return api.has(cond.key) end,
+                        function() api.toggle(cond.key); return KEEP_OPEN end)
+                end
             end
             root:CreateDivider()
             local sub = root:CreateButton(string.format(api.alphaLabel, api.alpha()))
@@ -404,13 +432,15 @@ function ns.CreateConditionDropdown(parent, label, y, api)
         level = level or 1
         if level == 1 then
             for _, cond in ipairs(CONDITIONS) do
-                local info = UIDropDownMenu_CreateInfo()
-                info.text = L["cond_" .. cond.key]
-                info.isNotRadio = true
-                info.keepShownOnClick = true
-                info.checked = api.has(cond.key)
-                info.func = function() api.toggle(cond.key); ShowSummary() end
-                UIDropDownMenu_AddButton(info, level)
+                if cond.key ~= api.skip then
+                    local info = UIDropDownMenu_CreateInfo()
+                    info.text = L["cond_" .. cond.key]
+                    info.isNotRadio = true
+                    info.keepShownOnClick = true
+                    info.checked = api.has(cond.key)
+                    info.func = function() api.toggle(cond.key); ShowSummary() end
+                    UIDropDownMenu_AddButton(info, level)
+                end
             end
             local info = UIDropDownMenu_CreateInfo()
             info.text = string.format(api.alphaLabel, api.alpha())
@@ -471,7 +501,7 @@ end
 --     optional: multi = true (shown as a count in status),
 --               expensive = true (find only runs on full refreshes),
 --               forceShow = function() returning true to show it anyway.
---   defaults: module settings (enabled, linkHover, modes, ...).
+--   defaults: module settings (enabled, modes, ...).
 --   minimapHover, minimapHoverLabel: offer "show when hovering the minimap".
 --   noteKey: text shown under the mode buttons.
 function ns.NewElementsModule(cfg)
@@ -482,11 +512,14 @@ function ns.NewElementsModule(cfg)
     }
     -- Settings of the Show when mode, per element: conditions[key] is a set
     -- of condition keys; alphaOn and alphaOff are percents (100 and 0 when
-    -- not set).
+    -- not set); alphaRegen is the opacity while only Regenerating is true
+    -- (50 when not set, like the Personal Resource Display).
+    -- "No clicks on invisible elements in combat" is shared by every module
+    -- (ns.settings.blockClicks, in the General page).
     cfg.defaults.conditions = cfg.defaults.conditions or {}
     cfg.defaults.alphaOn = cfg.defaults.alphaOn or {}
     cfg.defaults.alphaOff = cfg.defaults.alphaOff or {}
-    if cfg.defaults.blockClicks == nil then cfg.defaults.blockClicks = true end
+    cfg.defaults.alphaRegen = cfg.defaults.alphaRegen or {}
 
     -- Each element's id across modules, for example "actionbars.bar1".
     for _, element in ipairs(cfg.elements) do
@@ -503,7 +536,7 @@ function ns.NewElementsModule(cfg)
     local applying = false
     local hoverUntil = {}   -- element key -> time it stops counting as hovered
     local combatMouse = {}  -- element key -> mouse chosen for the current fight
-    local groupUntil, minimapUntil = 0, 0
+    local minimapUntil = 0
     local EMPTY = {}
 
     function mod.MarkDirty() dirty = true end
@@ -564,6 +597,7 @@ function ns.NewElementsModule(cfg)
     end
     local function AlphaOn(key) return mod.db.alphaOn[key] or 100 end
     local function AlphaOff(key) return mod.db.alphaOff[key] or 0 end
+    local function AlphaRegen(key) return mod.db.alphaRegen[key] or 50 end
 
     local function UsesHover(key)
         return mod.db.modes[key] == "custom" and Conds(key).hover or false
@@ -656,7 +690,6 @@ function ns.NewElementsModule(cfg)
         if cfg.minimapHover and db.minimapHover and Minimap and ns.IsCursorOver(Minimap) then
             minimapUntil = now + LINGER
         end
-        local any = false
         for _, element in ipairs(cfg.elements) do
             local mode = db.modes[element.key]
             -- Elements that don't show on hover are only checked when
@@ -667,46 +700,45 @@ function ns.NewElementsModule(cfg)
                 for _, frame in ipairs(GetFrames(element)) do
                     if ns.IsCursorOver(frame) then
                         ns.elementHover[element.id] = now + LINGER
-                        if isHover then
-                            hoverUntil[element.key] = now + LINGER
-                            any = true
-                        end
+                        if isHover then hoverUntil[element.key] = now + LINGER end
                         break
                     end
                 end
             end
         end
-        if any then groupUntil = now + LINGER end
     end
 
-    -- True if the mouse (or a linked element, the minimap or a hover group)
-    -- asks for the element to show.
+    -- True if the mouse (or the minimap, or a hover group) asks for the
+    -- element to show.
     local function Hovered(element, now)
         local db = mod.db
         if now < (hoverUntil[element.key] or 0) then return true end
-        if db.linkHover and now < groupUntil then return true end
         if cfg.minimapHover and db.minimapHover and now < minimapUntil then return true end
         if ns.GroupShows and ns.GroupShows(element.id, now) then return true end
         return false
     end
 
-    -- Show when mode: true if any of the element's conditions is true.
-    -- "asCombat" answers as if combat had already started (used right
-    -- before it does).
+    -- Show when mode: true if any of the element's conditions is true. The
+    -- second result is true when Regenerating is the only one, so the
+    -- element uses its regenerating opacity. "asCombat" answers as if combat
+    -- had already started (used right before it does).
     local function ConditionsMet(element, now, asCombat)
         local conds = Conds(element.key)
+        local regen = false
         for _, cond in ipairs(CONDITIONS) do
             if conds[cond.key] then
-                if asCombat and (cond.key == "combat" or cond.key == "nocombat") then
-                    if cond.key == "combat" then return true end
+                if asCombat and (cond.key == "combat" or cond.key == "nocombat" or cond.key == "regen") then
+                    if cond.key == "combat" then return true, false end
+                elseif cond.key == "regen" then
+                    if ConditionTrue(cond, now) then regen = true end
                 elseif cond.test then
-                    if ConditionTrue(cond, now) then return true end
+                    if ConditionTrue(cond, now) then return true, false end
                 elseif Hovered(element, now) then
-                    return true
+                    return true, false
                 end
             end
         end
-        return false
+        return regen, regen
     end
 
     -- Returns opacity, mouse, and whether the element goes back to the game.
@@ -717,7 +749,9 @@ function ns.NewElementsModule(cfg)
         if db.modes[element.key] == "hidden" then return 0, false, false end
         -- Show when: clickable only while it can be seen. In combat, the
         -- mouse chosen when the fight started.
-        local alpha = ConditionsMet(element, now) and AlphaOn(element.key) or AlphaOff(element.key)
+        local met, regenOnly = ConditionsMet(element, now)
+        local alpha = AlphaOff(element.key)
+        if met then alpha = regenOnly and AlphaRegen(element.key) or AlphaOn(element.key) end
         local mouse = alpha > 0
         if InCombatLockdown() and combatMouse[element.key] ~= nil then mouse = combatMouse[element.key] end
         return alpha / 100, mouse, false
@@ -748,7 +782,7 @@ function ns.NewElementsModule(cfg)
                 if (element.forceShow and element.forceShow()) or AlphaOff(key) > 0
                     or ConditionsMet(element, now, true) then
                     mouse = true
-                elseif db.blockClicks then
+                elseif ns.settings.blockClicks then
                     mouse = false
                 else
                     -- Clickable if something other than "out of combat" can
@@ -831,15 +865,12 @@ function ns.NewElementsModule(cfg)
         local refreshers = {}
         local function add(r) refreshers[#refreshers + 1] = r end
         local function refreshAll() for _, r in ipairs(refreshers) do r() end end
-        -- Everything below is greyed out while the module is off.
+        -- Everything below is greyed out while the module is off (the switch
+        -- is in the page header).
         local function isOn() return mod.db.enabled end
 
-        add(ns.CreateCheck(parent, L.enabled, y,
-            function() return mod.db.enabled end, function(v) mod.SetEnabled(v); refreshAll() end, { master = true }))
-        y = y - 40
-
         ns.CreateSection(parent, L.sec_elements, y)
-        y = y - 30
+        y = y - 34
         for _, element in ipairs(cfg.elements) do
             -- An element of another addon (element.requires = its folder name) says so, and is greyed out without it.
             local label = L[element.label]
@@ -871,36 +902,31 @@ function ns.NewElementsModule(cfg)
                 end,
                 alphaOn = function() return AlphaOn(element.key) end,
                 alphaOff = function() return AlphaOff(element.key) end,
+                alphaRegen = function() return AlphaRegen(element.key) end,
                 setAlphaOn = function(v) mod.db.alphaOn[element.key] = v ~= 100 and v or nil; dirty = true end,
                 setAlphaOff = function(v) mod.db.alphaOff[element.key] = v ~= 0 and v or nil; dirty = true end,
+                setAlphaRegen = function(v) mod.db.alphaRegen[element.key] = v; dirty = true end,
             }))
-            y = y - 32
+            y = y - 30
         end
         -- A note stays on the page only where it's needed to use it (cfg.showNote).
         if cfg.noteKey and cfg.showNote then y = y - 4 - ns.CreateNote(parent, L[cfg.noteKey], y - 4) - 12 end
-        y = y - 20
 
-        ns.CreateSection(parent, L.sec_options, y)
-        y = y - 32
-        add(ns.CreateCheck(parent, L.linkHover, y,
-            function() return mod.db.linkHover end, function(v) mod.db.linkHover = v; dirty = true end,
-            { tooltip = L.linkHover_tip, enabledIf = isOn }))
-        y = y - 28
-        add(ns.CreateCheck(parent, L.blockClicks, y,
-            function() return mod.db.blockClicks end, function(v) mod.db.blockClicks = v; dirty = true end,
-            { tooltip = L.blockClicks_tip, width = 360, enabledIf = isOn }))
-        y = y - 28
-        -- Options of one module only (cfg.extraOptions returns the new y).
-        if cfg.extraOptions then
-            y = cfg.extraOptions(parent, y, add, function() dirty = true end, isOn)
+        -- Options of this module only.
+        if cfg.extraOptions or cfg.minimapHover then
+            y = y - 16
+            ns.CreateSection(parent, L.sec_options, y)
+            y = y - 34
+            if cfg.extraOptions then
+                y = cfg.extraOptions(parent, y, add, function() dirty = true end, isOn)
+            end
+            if cfg.minimapHover then
+                add(ns.CreateCheck(parent, L[cfg.minimapHoverLabel], y,
+                    function() return mod.db.minimapHover end, function(v) mod.db.minimapHover = v; dirty = true end,
+                    { tooltip = L.minimapHover_tip, enabledIf = isOn }))
+                y = y - 28
+            end
         end
-        if cfg.minimapHover then
-            add(ns.CreateCheck(parent, L[cfg.minimapHoverLabel], y,
-                function() return mod.db.minimapHover end, function(v) mod.db.minimapHover = v; dirty = true end,
-                { tooltip = L.minimapHover_tip, enabledIf = isOn }))
-            y = y - 28
-        end
-
 
         return refreshAll
     end

@@ -126,7 +126,6 @@ local mod = ns.NewElementsModule({
     },
     defaults = {
         enabled = true,
-        linkHover = true,
         minimapHover = false,
         extraButtons = {},
         modes = {

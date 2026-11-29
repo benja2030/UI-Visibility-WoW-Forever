@@ -74,7 +74,6 @@ ns.NewElementsModule({
     },
     defaults = {
         enabled = true,
-        linkHover = false,
         modes = {
             chat = "shown", social = "shown", quests = "shown", questie = "shown", buffs = "shown",
             debuffs = "shown", bags = "shown", micro = "shown",

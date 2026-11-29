@@ -31,7 +31,6 @@ ns.NewElementsModule({
     },
     defaults = {
         enabled = true,
-        linkHover = false,
         modes = { stance = "shown", pet = "shown", possess = "shown", totem = "shown" },
     },
 })

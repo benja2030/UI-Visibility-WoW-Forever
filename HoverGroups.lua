@@ -113,7 +113,39 @@ end
 ---------------------------------------------------------------------------
 -- Module
 ---------------------------------------------------------------------------
+-- Older versions had "Show hover elements together" in each module, for its
+-- own elements. A module that had it on gets an empty group with its
+-- elements that show on hover, so nothing changes for the player.
+local function MigrateLinkHover()
+    for _, m in ipairs(ns.elementModules) do
+        local db = m.db
+        if db and db.linkHover ~= nil then
+            if db.linkHover and db.modes and db.conditions then
+                local members = {}
+                local count = 0
+                for _, element in ipairs(m.elements) do
+                    local conds = db.conditions[element.key]
+                    if db.modes[element.key] == "custom" and conds and conds.hover then
+                        members[element.id] = true
+                        count = count + 1
+                    end
+                end
+                if count >= 2 then
+                    for _, group in ipairs(mod.db.groups) do
+                        if next(group.members) == nil then
+                            for id in pairs(members) do group.members[id] = true end
+                            break
+                        end
+                    end
+                end
+            end
+            db.linkHover = nil
+        end
+    end
+end
+
 function mod.OnLogin()
+    MigrateLinkHover()
     Rebuild()
 end
 
@@ -161,14 +193,9 @@ function mod.BuildOptions(parent, y)
     local function members() return mod.db.groups[selected].members end
     local function isOn() return mod.db.enabled end
 
-    add(ns.CreateCheck(parent, L.enabled, y,
-        function() return mod.db.enabled end,
-        function(v) mod.SetEnabled(v); refreshAll() end, { master = true }))
-    y = y - 40
-
     -- Group picker, element count and Clear button.
     ns.CreateSection(parent, L.hg_secGroup, y)
-    y = y - 36
+    y = y - 38
     add(ns.CreateDropdown(parent, L.hg_editing, y, GROUP_KEYS,
         function() return GROUP_KEYS[selected] end,
         function(v)
