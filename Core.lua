@@ -75,6 +75,9 @@ ns.AddLocale("en", {
     prof_copyAsk = "Copy the settings of %s to this character? Its current settings are replaced. The interface reloads.",
     fadeSmooth = "Fade smoothness",
     fadeNote = "0 is instant.",
+    hoverDelay = "Delay after hover",
+    hoverDelay_tip = "How long an element stays visible after the mouse leaves it, before it starts fading out. Hover groups can have their own.",
+    seconds = "%.1f s",
     instant = "Instant",
     shown = "Shown", hidden = "Hidden", hover = "On hover",
     notFound = "not found",
@@ -137,6 +140,9 @@ ns.AddLocale("es", {
     prof_copyAsk = "¿Copiar la configuración de %s a este personaje? Su configuración actual se reemplaza. La interfaz se recarga.",
     fadeSmooth = "Suavidad del fundido",
     fadeNote = "0 es instantáneo.",
+    hoverDelay = "Espera tras apuntar",
+    hoverDelay_tip = "Cuánto sigue visible un elemento después de quitarle el mouse, antes de empezar a desvanecerse. Los grupos pueden tener la suya.",
+    seconds = "%.1f s",
     instant = "Instantáneo",
     shown = "Visible", hidden = "Oculta", hover = "Con el mouse",
     notFound = "no encontrado",
@@ -219,6 +225,24 @@ end
 function ns.FadeTime()
     local steps = ns.settings and ns.settings.fadeSmoothness or 2
     return steps * 0.1
+end
+
+-- How long an element stays shown after the mouse leaves it, in seconds,
+-- from the "Delay after hover" setting (tenths of a second, 0 to 5 s).
+ns.HOVER_DELAY_MAX = 50
+function ns.HoverDelay()
+    local tenths = ns.settings and ns.settings.hoverDelay or 5
+    return tenths / 10
+end
+
+-- The delay for one element ("module.element"). Hover groups replace it
+-- with their own when they have one; until they load, the general one.
+function ns.HoverDelayFor(id)
+    if ns.GroupHoverDelay then
+        local d = ns.GroupHoverDelay(id)
+        if d then return d end
+    end
+    return ns.HoverDelay()
 end
 
 -- Moves an object's opacity one step toward the target. Returns true while
@@ -760,6 +784,7 @@ local function BindSettings(settings)
             if type(m) == "table" and m.blockClicks == false then settings.blockClicks = false end
         end
     end
+    if settings.hoverDelay == nil then settings.hoverDelay = UIVisibilityDB.hoverDelay or 5 end
     for _, mod in ipairs(ns.moduleList) do
         settings.modules[mod.key] = settings.modules[mod.key] or {}
         ApplyDefaults(settings.modules[mod.key], mod.defaults)
@@ -821,14 +846,15 @@ local function CopyOf(source)
     local db = UIVisibilityDB
     local from
     if source == "account" then
-        from = { modules = db.modules, fadeSmoothness = db.fadeSmoothness, blockClicks = db.blockClicks }
+        from = { modules = db.modules, fadeSmoothness = db.fadeSmoothness, blockClicks = db.blockClicks,
+            hoverDelay = db.hoverDelay }
     else
         local char = db.chars[source]
         from = char and char.settings
     end
     if not from then return nil end
     local copy = DeepCopy({ modules = from.modules or {}, fadeSmoothness = from.fadeSmoothness,
-        blockClicks = from.blockClicks })
+        blockClicks = from.blockClicks, hoverDelay = from.hoverDelay })
     for _, mod in ipairs(ns.moduleList) do
         if mod.OnCopy and copy.modules[mod.key] then mod.OnCopy(copy.modules[mod.key], mod.db) end
     end
@@ -1158,6 +1184,13 @@ local function BuildGeneral(parent, y)
             return tostring(v)
         end,
         { tooltip = L.fadeNote }))
+    y = y - 34
+    add(ns.CreateSlider(parent, L.hoverDelay, y,
+        function() return ns.settings.hoverDelay end,
+        function(v) ns.settings.hoverDelay = v end,
+        0, ns.HOVER_DELAY_MAX,
+        function(v) return string.format(L.seconds, math.floor(v + 0.5) / 10) end,
+        { tooltip = L.hoverDelay_tip }))
     y = y - 40
 
     -- Shared by every module with Show when elements.

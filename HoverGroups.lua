@@ -9,7 +9,7 @@
 -- bars). Elements in Hidden mode stay hidden and don't show the group.
 --
 -- The element engine does the work: each module records which of its
--- elements are hovered in ns.elementHover, and asks ns.GroupShows whether a
+-- elements are hovered in ns.elementHoverAt, and asks ns.GroupShows whether a
 -- group wants an element shown.
 
 local ADDON_NAME, ns = ...
@@ -28,6 +28,9 @@ ns.AddLocale("en", {
     hg_clear = "Clear",
     hg_clearAsk = "Remove every element from %s?",
     hg_secElements = "Elements in the group",
+    hg_ownDelay = "Own delay after hover",
+    hg_ownDelay_tip = "Off: the group uses the delay of the General page. On: its elements stay visible this long after the mouse leaves any of them.",
+    hg_delay = "Delay after hover",
     hg_statusGroup = "Group %d: %s",
     hg_statusNone = "no groups with two or more elements.",
 })
@@ -42,6 +45,9 @@ ns.AddLocale("es", {
     hg_clear = "Vaciar",
     hg_clearAsk = "¿Quitar todos los elementos del %s?",
     hg_secElements = "Elementos del grupo",
+    hg_ownDelay = "Espera propia tras apuntar",
+    hg_ownDelay_tip = "Desactivado: el grupo usa la espera de la página General. Activado: sus elementos siguen visibles este tiempo después de quitar el mouse de cualquiera de ellos.",
+    hg_delay = "Espera tras apuntar",
     hg_statusGroup = "Grupo %d: %s",
     hg_statusNone = "no hay grupos con dos o más elementos.",
 })
@@ -52,7 +58,9 @@ for i = 1, NUM_GROUPS do
     ns.AddLocale("en", { ["hg_group" .. i] = "Group " .. i })
     ns.AddLocale("es", { ["hg_group" .. i] = "Grupo " .. i })
     GROUP_KEYS[i] = "hg_group" .. i
-    defaultGroups[i] = { members = {} } -- members["module.element"] = true
+    -- members["module.element"] = true; delay: tenths of a second, or nil
+    -- to use the General page's.
+    defaultGroups[i] = { members = {} }
 end
 
 local mod = {
@@ -66,10 +74,11 @@ local mod = {
 -- Rebuilt when the groups change. Groups with fewer than two elements are
 -- left out, since there's nothing to show together.
 local groupsOf = {}   -- element id -> list of group numbers
+local delayOf = {}    -- element id -> longest own delay of its groups, in seconds
 local usedModules = {} -- module key -> true if one of its elements is in a group
 
 local function Rebuild()
-    groupsOf, usedModules = {}, {}
+    groupsOf, usedModules, delayOf = {}, {}, {}
     if not mod.db then return end
     for i, group in ipairs(mod.db.groups) do
         local count = 0
@@ -79,6 +88,9 @@ local function Rebuild()
                 groupsOf[id] = groupsOf[id] or {}
                 table.insert(groupsOf[id], i)
                 usedModules[id:match("^[^.]+")] = true
+                if group.delay then
+                    delayOf[id] = math.max(delayOf[id] or 0, group.delay / 10)
+                end
             end
         end
     end
@@ -98,13 +110,27 @@ function ns.ModuleInGroups(moduleKey)
     return mod.db and mod.db.enabled and usedModules[moduleKey] or false
 end
 
+-- The delay after hover of an element in groups with their own, in
+-- seconds (the longest, if it's in several); nil for the general one.
+function ns.GroupHoverDelay(id)
+    if not (mod.db and mod.db.enabled) then return nil end
+    return delayOf[id]
+end
+
+local function GroupDelay(group)
+    return group.delay and group.delay / 10 or ns.HoverDelay()
+end
+
 function ns.GroupShows(id, now)
     if not (mod.db and mod.db.enabled) then return false end
     local list = groupsOf[id]
     if not list then return false end
     for _, i in ipairs(list) do
-        for member in pairs(mod.db.groups[i].members) do
-            if (ns.elementHover[member] or 0) > now then return true end
+        local group = mod.db.groups[i]
+        local delay = GroupDelay(group)
+        for member in pairs(group.members) do
+            local at = ns.elementHoverAt[member]
+            if at and at + delay > now then return true end
         end
     end
     return false
@@ -256,6 +282,29 @@ function mod.BuildOptions(parent, y)
     end)
     add(function() clear:SetEnabled(isOn() and next(members()) ~= nil) end)
     y = y - 34
+
+    -- Delay after hover: the General page's, or the group's own.
+    local function group() return mod.db.groups[selected] end
+    add(ns.CreateCheck(parent, L.hg_ownDelay, y,
+        function() return group().delay ~= nil end,
+        function(v)
+            group().delay = v and (ns.settings.hoverDelay or 5) or nil
+            Changed()
+            refreshAll()
+        end,
+        { tooltip = L.hg_ownDelay_tip, width = 400, enabledIf = isOn }))
+    y = y - 30
+    add(ns.CreateSlider(parent, L.hg_delay, y,
+        function() return group().delay or ns.settings.hoverDelay or 5 end,
+        function(v)
+            if group().delay == nil or group().delay == v then return end
+            group().delay = v
+            Changed()
+        end,
+        0, ns.HOVER_DELAY_MAX,
+        function(v) return string.format(L.seconds, math.floor(v + 0.5) / 10) end,
+        { enabledIf = function() return isOn() and group().delay ~= nil end }))
+    y = y - 40
 
     -- One checkbox per element, under the name of its module.
     ns.CreateSection(parent, L.hg_secElements, y)

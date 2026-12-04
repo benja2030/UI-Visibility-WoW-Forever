@@ -56,7 +56,7 @@ Parts that your game version doesn't have aren't listed in the options.
 
 ### Hover groups
 
-**Hover groups** show elements together across modules: put elements from any of the four modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are eight groups.
+**Hover groups** show elements together across modules: put elements from any of the four modules above, or the Personal Resource Display, in a group (for example Action Bar 1, the player frame and the bags), and hovering any of them shows every element of the group that has **Mouse over it** ticked. There are eight groups. Each group can have its own **delay after hover**; otherwise it uses the one in the General page.
 
 - Other elements can be in a group too (for example one in **Shown** mode): hovering them shows the rest of the group.
 - Elements in **Hidden** mode stay hidden.
@@ -89,6 +89,7 @@ UI Visibility only controls parts of the interface that the game is showing. Som
 - Everything is shown in **Edit Mode**, so you can move it.
 - The chat is always shown while you type a message.
 - **Fade smoothness** (0 to 10) sets how fast elements appear and disappear. 0 is instant.
+- **Delay after hover** (0 to 5 seconds, 0.5 by default) sets how long an element stays visible after the mouse leaves it, before it starts fading out.
 - Action bars and unit frames can't be fully changed during combat: if you change their mode in a fight, they become invisible right away, but they keep reacting to the mouse until combat ends.
 - The game doesn't let addons know where a character's head is on screen, so the bigger name follows the cursor instead of replacing the name above the head.
 - Available in English and Spanish.
@@ -102,7 +103,7 @@ UI Visibility only controls parts of the interface that the game is showing. Som
 
 ## Options and commands
 
-Options are in **Options > AddOns > UI Visibility**, and in a window with the same pages that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The pages are listed on the left: **General**, then **Action bars**, **Unit frames** (with the Personal Resource Display), **Interface** (with the experience bar), **Minimap**, **Names** and **Hover groups**. Modules that are off show in grey. The General page has the options shared by every module: fade smoothness, clicks in combat, what counts as regenerating, settings for this character, language and help. Hover any option to see what it does.
+Options are in **Options > AddOns > UI Visibility**, and in a window with the same pages that opens with `/uiv` or by clicking UI Visibility in the minimap's addon button. The pages are listed on the left: **General**, then **Action bars**, **Unit frames** (with the Personal Resource Display), **Interface** (with the experience bar), **Minimap**, **Names** and **Hover groups**. Modules that are off show in grey. The General page has the options shared by every module: fade smoothness, delay after hover, clicks in combat, what counts as regenerating, settings for this character, language and help. Hover any option to see what it does.
 
 - `/uiv`: Opens the options window
 - `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `groups`: Opens the page of that module
@@ -198,7 +199,7 @@ Las partes que tu versión del juego no tiene no aparecen en las opciones.
 
 ### Grupos al apuntar
 
-Los **Grupos al apuntar** muestran juntos elementos de distintos módulos: pon en un grupo elementos de cualquiera de los cuatro módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay ocho grupos.
+Los **Grupos al apuntar** muestran juntos elementos de distintos módulos: pon en un grupo elementos de cualquiera de los cuatro módulos de arriba, o el Personal Resource Display, (por ejemplo la Barra de acción 1, el marco del jugador y las bolsas), y al pasar el mouse sobre cualquiera de ellos se muestran todos los elementos del grupo que tienen **Mouse encima** marcado. Hay ocho grupos. Cada grupo puede tener su propia **espera tras apuntar**; si no, usa la de la página General.
 
 - Los demás elementos también pueden estar en un grupo (por ejemplo uno en modo **Visible**): pasar el mouse sobre ellos muestra al resto del grupo.
 - Los elementos en modo **Oculto** siguen ocultos.
@@ -231,6 +232,7 @@ UI Visibility solo controla partes de la interfaz que el juego está mostrando. 
 - En el **Modo Edición** todo se muestra, para que puedas moverlo.
 - El chat siempre se muestra mientras escribes un mensaje.
 - **Suavidad del fundido** (0 a 10) define qué tan rápido aparecen y desaparecen los elementos. 0 es instantáneo.
+- **Espera tras apuntar** (0 a 5 segundos, 0,5 por defecto) define cuánto sigue visible un elemento después de quitarle el mouse, antes de empezar a desvanecerse.
 - Las barras de acción y los marcos de unidad no se pueden cambiar por completo en combate: si cambias su modo en una pelea, se vuelven invisibles de inmediato, pero siguen respondiendo al mouse hasta que termina el combate.
 - El juego no deja a los addons saber dónde está la cabeza de un personaje en la pantalla, así que el nombre grande sigue al cursor en vez de reemplazar el nombre sobre la cabeza.
 - Disponible en inglés y español. Para ver el addon en español, elige "Español" en el menú de idioma de la página General.
@@ -244,7 +246,7 @@ UI Visibility solo controla partes de la interfaz que el juego está mostrando. 
 
 ## Opciones y comandos
 
-Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas páginas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las páginas están a la izquierda: **General**, luego **Barras de acción**, **Marcos de unidad** (con el Personal Resource Display), **Interfaz** (con la barra de experiencia), **Minimapa**, **Nombres** y **Grupos**. Los módulos desactivados se ven en gris. La página General tiene las opciones comunes a todos los módulos: suavidad del fundido, clics en combate, qué cuenta como regeneración, configuración de este personaje, idioma y ayuda. Pasa el mouse sobre cualquier opción para ver qué hace.
+Las opciones están en **Opciones > AddOns > UI Visibility**, y en una ventana con las mismas páginas que se abre con `/uiv` o haciendo clic en UI Visibility dentro del botón de addons del minimapa. Las páginas están a la izquierda: **General**, luego **Barras de acción**, **Marcos de unidad** (con el Personal Resource Display), **Interfaz** (con la barra de experiencia), **Minimapa**, **Nombres** y **Grupos**. Los módulos desactivados se ven en gris. La página General tiene las opciones comunes a todos los módulos: suavidad del fundido, espera tras apuntar, clics en combate, qué cuenta como regeneración, configuración de este personaje, idioma y ayuda. Pasa el mouse sobre cualquier opción para ver qué hace.
 
 - `/uiv`: Abre la ventana de opciones
 - `/uiv prd`, `xp`, `bars`, `actionbars`, `unitframes`, `interface`, `minimap`, `names`, `grupos`: Abre la página de ese módulo

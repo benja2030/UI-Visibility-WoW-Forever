@@ -180,8 +180,8 @@ end
 local function UpdateHover(now)
     local db = mod.db
     if (db.showWhen.hover or db.hideWhen.hover or InGroup()) and ns.IsCursorOver(prd) then
-        hoverUntil = now + ns.HOVER_LINGER
-        ns.elementHover[HOVER_ID] = hoverUntil
+        hoverUntil = now + ns.HoverDelayFor(HOVER_ID)
+        ns.elementHoverAt[HOVER_ID] = now
     end
 end
 

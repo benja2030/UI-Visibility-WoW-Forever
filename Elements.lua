@@ -39,7 +39,6 @@
 
 local ADDON_NAME, ns = ...
 local L = ns.Lproxy
-local LINGER = 0.5 -- seconds an element stays visible after the mouse leaves
 
 -- Opacity choices, in percent.
 local ALPHA_ON_VALUES = { 100, 90, 80, 70, 60, 50 }
@@ -176,7 +175,6 @@ local CONDITIONS = {
 
 -- Shared with modules that have their own engine (PRD).
 ns.CONDITIONS = CONDITIONS
-ns.HOVER_LINGER = LINGER
 
 local condCache, condCacheTime = {}, -1
 
@@ -482,10 +480,10 @@ end)
 
 -- Every module made with this engine, in load order (used by Hover groups).
 ns.elementModules = {}
--- "module.element" -> time until which that element counts as hovered.
--- Filled by every module, read by Hover groups to show elements together
--- across modules.
-ns.elementHover = {}
+-- "module.element" -> last time the mouse was over that element. Filled
+-- by every module, read by Hover groups to show elements together across
+-- modules (each group adds its own delay).
+ns.elementHoverAt = {}
 
 -- Helper for finders: adds a frame to a list if it can be used.
 -- Stand-ins for the mouse: an element with hideAtZero (the minimap) is
@@ -759,7 +757,7 @@ function ns.NewElementsModule(cfg)
     local function UpdateHover(now)
         local db = mod.db
         if cfg.minimapHover and db.minimapHover and Minimap and ns.IsCursorOver(ns.HoverRegion(Minimap)) then
-            minimapUntil = now + LINGER
+            minimapUntil = now + ns.HoverDelay()
         end
         for _, element in ipairs(cfg.elements) do
             local mode = db.modes[element.key]
@@ -770,8 +768,8 @@ function ns.NewElementsModule(cfg)
             if isHover or (mode ~= "hidden" and ns.IsGroupTrigger and ns.IsGroupTrigger(element.id)) then
                 for _, frame in ipairs(GetFrames(element)) do
                     if ns.IsCursorOver(ns.HoverRegion(frame)) then
-                        ns.elementHover[element.id] = now + LINGER
-                        if isHover then hoverUntil[element.key] = now + LINGER end
+                        ns.elementHoverAt[element.id] = now
+                        if isHover then hoverUntil[element.key] = now + ns.HoverDelayFor(element.id) end
                         break
                     end
                 end
